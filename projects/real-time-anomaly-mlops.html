@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Real-time anomaly detection with MLOps | Nabeegh Khan</title><meta name="description" content="Nabeegh Khan: research software engineer building LLM systems, conversational AI agents and full-stack applications.">
+<script>
+(function(){var r=document.documentElement,k='theme',s=null;try{s=localStorage.getItem(k)}catch(e){}
+r.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+window.toggleTheme=function(){var t=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=t;try{localStorage.setItem(k,t)}catch(e){}var b=document.getElementById('tb');if(b)b.textContent=t==='dark'?'Light mode':'Dark mode'};
+document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('tb');if(b)b.textContent=r.dataset.theme==='dark'?'Light mode':'Dark mode'});})();
+</script><style>
+:root{--bg:#fbfbfa;--fg:#17191c;--muted:#5d636b;--line:#e3e5e8;--card:#ffffff;--accent:#1d4ed8;--chip:#eef2f7}
+:root[data-theme=dark]{--bg:#0f1115;--fg:#e7e9ec;--muted:#9aa1ab;--line:#262a31;--card:#161a20;--accent:#7aa2ff;--chip:#1e232b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg);line-height:1.6}
+a{color:var(--accent);text-decoration:none}a:hover,a:focus-visible{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:20px;height:56px}
+nav.top .brand{font-weight:700;color:var(--fg);margin-right:auto}
+nav.top a.n{color:var(--muted);font-size:.93rem}
+button.theme{background:var(--chip);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:.85rem}
+header.hero{padding:56px 0 24px}
+header.hero h1{font-size:clamp(2rem,4vw,2.8rem);margin:0;letter-spacing:-.02em}
+header.hero .lede{font-size:1.15rem;color:var(--muted);max-width:760px;margin:12px 0}
+.avail{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.88rem;margin:6px 0 14px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 14px;font-size:.92rem;color:var(--fg)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+h2{font-size:1.4rem;margin:56px 0 6px;letter-spacing:-.01em}.sub{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card video,.card img.cover{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000;border-bottom:1px solid var(--line)}
+.card .body{padding:16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:1.08rem}.card .role{color:var(--muted);font-size:.86rem}
+.metric{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.chips span{font-size:.76rem;background:var(--chip);border-radius:999px;padding:2px 9px;color:var(--muted)}
+.card .more{font-size:.9rem;margin-top:6px}
+.textcard{padding:18px}
+ul.tight{margin:6px 0 0;padding-left:20px}ul.tight li{margin:3px 0}
+.timeline{border-left:2px solid var(--line);margin-left:6px;padding-left:18px}
+.timeline .item{margin:0 0 18px}.timeline .when{color:var(--muted);font-size:.85rem}
+footer{color:var(--muted);font-size:.85rem;padding:40px 0 60px}
+.detail img,.detail video{width:100%;border:1px solid var(--line);border-radius:10px;margin:10px 0 4px;background:#000}
+.cap{color:var(--muted);font-size:.85rem;margin:0 0 16px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+</style></head><body>
+<nav class="top" aria-label="Main"><div class="wrap"><a class="brand" href="../index.html">Nabeegh Khan</a>
+<a class="n" href="../index.html#work">Work</a><a class="n" href="../index.html#research">Research</a><a class="n" href="../index.html#experience">Experience</a><a class="n" href="../index.html#credentials">Credentials</a>
+<button class="theme" id="tb" onclick="toggleTheme()" aria-label="Toggle colour theme">Dark mode</button></div></nav>
+<main class="wrap"><div class="detail"><p style="margin-top:28px"><a href="../index.html#work">All work</a></p>
+<h1 style="font-size:1.8rem;margin:6px 0">Real-time anomaly detection with MLOps</h1><div class="role" style="color:var(--muted)">Personal project · Mar to Apr 2026</div>
+<p>Streaming anomaly detection with experiment tracking and a served model.</p><div class="links"><a class="btn" href="https://github.com/nabeegh-khan/real-time-anomaly-mlops">Repository</a></div>
+<img src="../assets/real-time-anomaly-mlops/spark_streaming_output.png" alt="Real-time anomaly detection with MLOps" loading="lazy">
+<h2 style="margin-top:28px">What I built and what it achieved</h2><ul class="tight"><li>270,305 windows at a 9.30% anomaly rate; an F1-optimised threshold (0.164) chosen over a fixed 95th-percentile rule (0.215).</li></ul>
+<div class="chips"><span>Spark</span><span>MLflow</span><span>FastAPI</span><span>Docker</span></div>
+<h2>Screenshots</h2><img class="" src="../assets/real-time-anomaly-mlops/mlflow_training_runs.png" alt="MLflow training runs." loading="lazy"><p class="cap">MLflow training runs.</p><img class="" src="../assets/real-time-anomaly-mlops/real-time-anomaly-mlops_architecture.png" alt="Architecture." loading="lazy"><p class="cap">Architecture.</p></div></main>
+<footer class="wrap">Updated December 2026 · <a href="mailto:nabeegh.as.khan@gmail.com">nabeegh.as.khan@gmail.com</a> · <a href="https://github.com/nabeegh-khan">GitHub</a> · <a href="https://www.linkedin.com/in/nabeeghkhan">LinkedIn</a></footer>
+</body></html>
