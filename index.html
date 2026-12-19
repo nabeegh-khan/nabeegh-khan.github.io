@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nabeegh Khan | Machine learning and software engineering</title>
+<meta name="description" content="Nabeegh Khan, P.Eng, PMP. Master of Engineering student at the University of Toronto building LLM pipelines, conversational AI agents and full-stack applications.">
+<style>
+  :root { --bg:#ffffff; --fg:#1a1a1a; --muted:#5b5b5b; --line:#e4e4e4; --accent:#1f4e8c; --card:#f7f8fa; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#121417; --fg:#e8e8e8; --muted:#a3a3a3; --line:#2a2e33; --accent:#8db4ef; --card:#1a1d21; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:var(--bg); color:var(--fg); line-height:1.6; }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 20px 64px; }
+  header h1 { margin:0 0 4px; font-size: 2rem; letter-spacing:-0.01em; }
+  header p { margin: 4px 0; color: var(--muted); }
+  nav.links { margin-top: 12px; display:flex; flex-wrap:wrap; gap: 8px 18px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover, a:focus-visible { text-decoration: underline; }
+  h2 { font-size: 1.15rem; margin: 44px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; margin: 12px 0; }
+  .card h3 { margin: 0; font-size: 1.02rem; }
+  .meta { color: var(--muted); font-size: 0.92rem; margin: 2px 0 8px; }
+  ul { margin: 6px 0 0; padding-left: 20px; }
+  li { margin: 4px 0; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; padding:0; list-style:none; }
+  .tags li { font-size: 0.8rem; border:1px solid var(--line); border-radius: 999px; padding: 2px 10px; margin:0; color: var(--muted); }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Nabeegh Khan, P.Eng, PMP</h1>
+  <p>Master of Engineering, Electrical and Computer Engineering, University of Toronto (Data Analytics and Machine Learning), expected April 2027.</p>
+  <p>I build LLM pipelines, conversational AI agents and full-stack applications, and I evaluate them against human judgment. Before graduate school I spent nearly six years in professional engineering. Based in Cambridge, Ontario. Available full time from 19 April 2027.</p>
+  <nav class="links" aria-label="Contact">
+    <a href="mailto:nabeegh.as.khan@gmail.com">nabeegh.as.khan@gmail.com</a>
+    <a href="https://www.linkedin.com/in/nabeeghkhan">LinkedIn</a>
+    <a href="https://github.com/nabeegh-khan">GitHub</a>
+  </nav>
+</header>
+
+<section aria-labelledby="research">
+<h2 id="research">Research and machine learning work</h2>
+
+<div class="card">
+  <h3>Conversational AI agent for code comprehension</h3>
+  <p class="meta">Research Software Engineer, Master of Engineering project, University of Toronto, working alone under Dr. Salma Emara · September 2026 to April 2027</p>
+  <ul>
+    <li>Building an agent that tests students' understanding of C and C++ programs they wrote, cycling through tracing, what-if and follow-up questions; designed from over 380 papers.</li>
+    <li>Python backend with sandboxed runs, a job queue and PostgreSQL, joined to a mobile-first React and Tailwind front end, with over 10,000 tests including Playwright end-to-end tests in CI.</li>
+    <li>Answers scored by an LLM judge benchmarked against human scoring (Gwet's AC1). Work-in-progress abstract accepted to the American Society for Engineering Education (ASEE) 2027 conference; pilot in January 2027.</li>
+  </ul>
+  <ul class="tags"><li>Python</li><li>PostgreSQL</li><li>React</li><li>LLM-as-judge</li><li>Playwright</li></ul>
+</div>
+
+<div class="card">
+  <h3>LLM evidence extraction from clinical interviews</h3>
+  <p class="meta">Research Software Engineer, Artificial Intelligence for Mental Health (AI-M) Program, University of Toronto, with Unity Health Toronto and University Health Network · September 2026 to present</p>
+  <ul>
+    <li>With one other researcher under Dr. Bazen Teferra, building a pipeline that extracts evidence for depression (PHQ-8), PTSD (PCL-C) and anxiety (GAD-7) items from interview transcripts, toward publication.</li>
+    <li>Prompts quote the transcript exactly, checked in code, and abstain on unclear answers: precision against a psychiatrist-annotated key rose from 0.53 to 0.66 on 17 sessions.</li>
+    <li>Confidence calibrated by temperature scaling on 46 tuning sessions, cutting expected calibration error from 0.24 to 0.05 on validation sessions, with 28 test sessions held back. Over 300 tests run as a required CI check.</li>
+  </ul>
+  <ul class="tags"><li>LLM APIs</li><li>Calibration</li><li>pytest</li><li>GitHub Actions</li></ul>
+</div>
+
+<div class="card">
+  <h3>Engineering education research</h3>
+  <p class="meta">Research Assistant, ISTEP, University of Toronto, with Dr. Qin Liu · May to August 2025, May to August 2026, September 2026 to present</p>
+  <ul>
+    <li>Co-writing a full ASEE 2027 research paper (abstract accepted) comparing undeclared and direct-entry students with Fisher's exact, Mann-Whitney U and equivalence tests.</li>
+    <li>Linked 723 student records across three Faculty surveys in Python and presented at the University of Toronto Engineering Research Conference (UTERC) 2026; poster at UTERC 2025 on generative AI adoption among 124 engineering students.</li>
+  </ul>
+</div>
+</section>
+
+<section aria-labelledby="projects">
+<h2 id="projects">Projects</h2>
+
+<div class="card">
+  <h3>JurisEngine: jurisdiction-aware AI for Canadian employment law</h3>
+  <p class="meta">November 2026 · <a href="https://github.com/nabeegh-khan/jurisengine">Repository</a> · <a href="https://jurisengine-demo.vercel.app/">Live demo</a></p>
+  <ul>
+    <li>Built in five days part-time after being shortlisted for the Vector Institute FastLane Machine Learning Associate program, and demoed live to the industry partner.</li>
+    <li>FastAPI service on Supabase PostgreSQL that answers an employment-law question with cited sections or refuses. Code resolves the province and the law in force on the date; a validator checks every citation, quote and number.</li>
+    <li>Met all four success metrics, gated in CI: 100% jurisdiction precision over 27,918 served citations, 100% of 220 audited answers, 100% repeatable answers, and 99.7% correct refusals over 1,528 cases.</li>
+  </ul>
+  <ul class="tags"><li>FastAPI</li><li>Supabase</li><li>SQL full-text search</li><li>Vercel</li></ul>
+</div>
+
+<div class="card">
+  <h3>FitnessCoach: AI fitness coach web application</h3>
+  <p class="meta">October to December 2026, team of four · <a href="https://github.com/nabeegh-khan/FitnessCoach">Repository</a> · <a href="https://fitness-coach-psi-olive.vercel.app">Live site</a></p>
+  <ul>
+    <li>Owned the foundation and the AI coach, authoring 117 of 152 merged pull requests: Next.js, React and TypeScript, live on Vercel with Neon PostgreSQL.</li>
+    <li>LLM coach on Groq and Gemini with retry and failover, streamed replies checked by crisis and red-flag guardrails before display.</li>
+  </ul>
+  <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Vercel</li></ul>
+</div>
+
+<div class="card">
+  <h3>ContentCollab: real-time content collaboration platform</h3>
+  <p class="meta">October to December 2026, team of four · <a href="https://github.com/nabeegh-khan/contentcollab">Repository</a> · <a href="https://contentcollab.app">Live site</a></p>
+  <ul>
+    <li>Owned the architecture, cloud infrastructure, worker service and browser client, authoring 96 of 119 merged pull requests; runs on DigitalOcean Kubernetes with TLS.</li>
+    <li>Scaled and monitored it: 2 to 5 API pods on an autoscaler, Prometheus and Grafana, load tests at 250 requests a second, and PostgreSQL data that outlasted 4 of 4 disruption events.</li>
+  </ul>
+  <ul class="tags"><li>Kubernetes</li><li>DigitalOcean</li><li>PostgreSQL</li><li>Prometheus</li></ul>
+</div>
+
+<h3 style="margin:24px 0 8px;font-size:1rem;">Earlier machine learning repositories (2026)</h3>
+<div class="grid">
+  <div class="card"><a href="https://github.com/nabeegh-khan/3gpp-rag">3gpp-rag</a><p class="meta">Retrieval-augmented question answering over 13 telecom specifications, evaluated with RAGAS.</p></div>
+  <div class="card"><a href="https://github.com/nabeegh-khan/real-time-anomaly-mlops">real-time-anomaly-mlops</a><p class="meta">Streaming anomaly detection with an F1-optimised threshold, served with FastAPI.</p></div>
+  <div class="card"><a href="https://github.com/nabeegh-khan/6g-lwm-beam-prediction">6g-lwm-beam-prediction</a><p class="meta">LoRA fine-tuning, ONNX export and INT8 quantization for beam prediction.</p></div>
+</div>
+</section>
+
+<section aria-labelledby="background">
+<h2 id="background">Background</h2>
+<div class="card">
+  <ul>
+    <li>Master of Engineering, Electrical and Computer Engineering, University of Toronto, GPA 3.94/4.0, expected April 2027.</li>
+    <li>Master of Engineering Management, University of Ottawa (Data Analytics and Product Innovation), December 2024.</li>
+    <li>Graduate course: EE284A Introduction to Internet of Things, Stanford University, Spring 2024 (grade A+).</li>
+    <li>Bachelor of Engineering, Electrical Engineering, Toronto Metropolitan University, 2019.</li>
+    <li>Design Engineer, NPX, 2022 to 2024; Project Engineering Lead, Tetra Tech, 2020 to 2022; earlier roles with Toronto Hydro.</li>
+    <li>Professional Engineer (P.Eng), Professional Engineers Ontario. Project Management Professional (PMP).</li>
+  </ul>
+</div>
+</section>
+
+<footer>Updated December 2026.</footer>
+</main>
+</body>
+</html>
