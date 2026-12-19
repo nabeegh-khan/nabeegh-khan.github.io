@@ -25,7 +25,7 @@ header.hero .lede{font-size:1.15rem;color:var(--muted);max-width:760px;margin:12
 .btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 14px;font-size:.92rem;color:var(--fg)}
 .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
 h2{font-size:1.4rem;margin:56px 0 6px;letter-spacing:-.01em}.sub{color:var(--muted);margin:0 0 20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:18px}.grid.g2{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}@media(max-width:900px){.grid.g2{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .card video,.card img.cover{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000;border-bottom:1px solid var(--line)}
 .card .body{padding:16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
@@ -48,7 +48,7 @@ footer{color:var(--muted);font-size:.85rem;padding:40px 0 60px}
 <button class="theme" id="tb" onclick="toggleTheme()" aria-label="Toggle colour theme">Dark mode</button></div></nav>
 <main class="wrap"><div class="detail"><p style="margin-top:28px"><a href="../index.html#work">All work</a></p>
 <h1 style="font-size:1.8rem;margin:6px 0">FitnessCoach: AI fitness coach web application</h1><div class="role" style="color:var(--muted)">Team of four · I owned the foundation and the AI coach · Oct to Dec 2026</div>
-<p>A training app with an LLM coach, live on Vercel.</p><div class="links"><a class="btn" href="https://fitness-coach-psi-olive.vercel.app">Live site</a> <a class="btn" href="https://github.com/nabeegh-khan/FitnessCoach">Repository</a></div>
+<p>A training app with an LLM coach, deployed on Vercel for the course.</p><div class="links"><a class="btn" href="https://github.com/nabeegh-khan/FitnessCoach">Repository</a></div>
 <video src="../assets/fitnesscoach/fitnesscoach_hero_22s.mp4" autoplay muted loop playsinline preload="metadata" aria-label="FitnessCoach: AI fitness coach web application"></video>
 <h2 style="margin-top:28px">What I built and what it achieved</h2><ul class="tight"><li>LLM coach on Groq and Gemini with retry and failover; replies streamed a sentence at a time and checked by crisis and red-flag guardrails before display.</li><li>A Hevy CSV import that validates every row before PostgreSQL, then turns the history into a training profile that pre-fills onboarding, starting weights and the coach.</li></ul>
 <div class="chips"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Neon PostgreSQL</span><span>Vercel</span></div>
