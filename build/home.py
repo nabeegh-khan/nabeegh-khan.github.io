@@ -3,7 +3,7 @@ from render import project_card, chips
 from content import CAIRO_CARD, WORK_CARDS, EARLIER_CARDS
 
 HERO = """<section class="hero" aria-label="Introduction">
-<img class="face" src="assets/site/headshot.jpg" width="168" height="168" alt="Nabeegh Khan">
+<img class="face" src="assets/site/headshot.jpg" width="200" height="200" alt="Nabeegh Khan">
 <div><h1>Nabeegh Khan</h1>
 <p class="lede">Research software engineer building LLM systems, conversational AI agents and full-stack
 applications, and measuring them against human judgment.</p>
@@ -12,17 +12,20 @@ applications, and measuring them against human judgment.</p>
 <div class="avail">Part time from January 2027 &middot; Full time from May 3, 2027</div>
 <div class="links"><a class="btn primary" href="mailto:nabeegh.as.khan@gmail.com">Email</a>
 <a class="btn" href="https://www.linkedin.com/in/nabeeghkhan">LinkedIn</a>
-<a class="btn" href="https://github.com/nabeegh-khan">GitHub</a></div></div></section>"""
+<a class="btn" href="https://github.com/nabeegh-khan">GitHub</a>
+<a class="btn" href="assets/Nabeegh_Khan_Resume.pdf">Resume (PDF)</a></div></div></section>"""
 
 AIM = """<article class="rcard"><h3>LLM evidence extraction from clinical interviews</h3>
 <div class="role">Research Software Engineer, Artificial Intelligence for Mental Health (AI-M) Program, University of
 Toronto, with Unity Health Toronto and University Health Network. September 2026 to present</div>
 <ul><li>Building, with one other researcher under Dr. Bazen Teferra, an LLM pipeline that extracts evidence for
 depression (PHQ-8), PTSD (PCL-C) and anxiety (GAD-7) items from clinical interview transcripts, toward publication.</li>
-<li>Prompts quote the transcript exactly, checked in code, and abstain on unclear answers: precision against a
-psychiatrist-annotated key rose from 0.53 to 0.66 on 17 sessions, and reached 22 of 22 on a two-rater audit.</li>
+<li>Prompts quote the transcript exactly, checked in code, and abstain on unclear answers. Prompt v10 on the 17
+validation sessions: recall 0.859 (below the 0.88 rule set in advance) and precision 0.546 against a
+psychiatrist-annotated key, with the 28 test sessions untouched. A two-rater audit of one session found 22 of 22
+entries correct.</li>
 <li>Temperature scaling fitted on 46 tuning sessions cut expected calibration error from 0.24 to 0.05 on the
-validation sessions, with 28 test sessions held back.</li>
+17 validation sessions.</li>
 <li>Production practice: a hashed run configuration, retry with a fallback model, a run registry that bisects
 prompt versions, synthetic interviews as regression tests, and over 300 tests as a required CI check.</li></ul>
 {chips}<p class="note">Clinical data, so there are no screenshots, and the repository is private.</p></article>"""
@@ -68,8 +71,9 @@ EDUCATION = """<div class="two"><article class="rcard"><h3>Education</h3><ul>
 Machine Learning. GPA 3.94/4.0. Expected April 2027</li>
 <li>Master of Engineering Management, University of Ottawa. Focus in Data Analytics and Product Innovation. CGPA
 9.4/10. December 2024</li>
-<li>Graduate course EE284A Introduction to Internet of Things, Stanford University, Spring 2024. Grade A+, with an
-independent 37-page survey of IoT wireless technologies to 6G</li>
+<li>EE284A Introduction to Internet of Things, Stanford University (graduate, online, Spring 2024). Grade A+. One of
+10 people admitted globally to take the course online that quarter. Wrote a 37-page survey of wireless technologies
+for IoT, from Wi-Fi HaLow to 6G, alone, and defended it alone in an independent 20-minute presentation with questions</li>
 <li>Bachelor of Engineering, Electrical Engineering, Toronto Metropolitan University. April 2019</li></ul></article>
 <article class="rcard"><h3>Certificates and licences</h3><ul>
 <li>Machine Learning Summer School 2026, Cohere Labs Open Science Community</li>

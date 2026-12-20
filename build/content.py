@@ -76,10 +76,11 @@ JURIS = dict(
         ("Problem", "The same 46-hour week is 2 hours of overtime in Ontario and 6 in British Columbia. An answer "
          "that cites the wrong province's law is worse than no answer."),
         ("Approach", "Designed from 14 legal AI papers. Code resolves the province and the law in force on the "
-         "date, SQL full-text search retrieves only those sections, and a validator checks every citation, quote "
+         "date, retrieval is limited to those sections, and a validator checks every citation, quote "
          "and number. A FastAPI service on Supabase PostgreSQL, deployed on Vercel."),
-        ("Result", "Gated in CI: 100% jurisdiction precision over 27,918 served citations, 100% of 220 audited "
-         "answers correct, 100% repeatable answers, and 99.7% of the 1,528 cases that should be refused were "
+        ("Result", "Met all four success metrics on the 40-question evaluation set (contamination, citation resolution, refusal "
+         "precision and recall, error replay), checked in CI on main. Across the larger runs: 100% jurisdiction precision over 27,918 served citations, all 220 served answers passing the "
+         "consistency audit, 100% repeatable answers (110 of 110 asks gave the identical answer), and 99.7% of the 1,528 cases that should be refused were "
          "refused."),
         ("My part", "All of it: research, design, code, evaluation and the live demo to the industry partner."),
     ],
@@ -113,7 +114,7 @@ JURIS = dict(
 JURIS_CARD = dict(slug="jurisengine", short="JurisEngine", title=JURIS["title"],
                   role="Solo. November 2026. Shortlisted, Vector Institute FastLane MLA Winter 2027",
                   summary=JURIS["one"],
-                  metric="100% jurisdiction precision over 27,918 served citations",
+                  metric="Met all four success metrics on the 40-question evaluation set; 100% jurisdiction precision over 27,918 served citations",
                   stack=["FastAPI", "Supabase PostgreSQL", "SQL full-text search", "Vercel"],
                   loop="assets/jurisengine/je_card_loop.mp4",
                   alt="JurisEngine answering an overtime question with a computed answer")
@@ -291,7 +292,7 @@ ANOM = dict(
     glance=[
         ("Problem", "Flag anomalous stretches in streaming time-series data, where most anomalies are subtle and "
          "overlap with normal variation."),
-        ("Approach", "38 Numenta Anomaly Benchmark series cut into 270,723 one-hour windows (9.3% anomalous), "
+        ("Approach", "38 Numenta Anomaly Benchmark series cut into 270,305 one-hour windows (9.3% anomalous), "
          "streamed through Kafka and Spark Structured Streaming. An LSTM autoencoder trained on normal windows "
          "only, tracked in MLflow, served by FastAPI, with Evidently drift reports and scheduled retraining."),
         ("Result", "ROC-AUC 0.642 on the test split. The fixed rule (95th percentile of normal validation error) "
@@ -329,7 +330,7 @@ ANOM = dict(
 ANOM_CARD = dict(slug="real-time-anomaly-mlops", short="Anomaly detection", title=ANOM["title"],
                  role="Personal project. 2026",
                  summary="Streaming LSTM-autoencoder anomaly detection with serving and drift checks.",
-                 metric="Test ROC-AUC 0.642 over 270,723 windows",
+                 metric="Test ROC-AUC 0.642; 270,305 one-hour windows",
                  stack=["Spark", "PyTorch", "MLflow", "FastAPI"],
                  image="assets/real-time-anomaly-mlops/nab_representative_series.png", fit=True,
                  alt="Representative time series with labelled anomalies")
@@ -344,13 +345,13 @@ SIXG = dict(
     one_plain="LoRA fine-tuning, ONNX export and INT8 quantization for mmWave beam prediction.",
     links=[("Repository", "https://github.com/nabeegh-khan/6g-lwm-beam-prediction")],
     glance=[
-        ("Problem", "A frozen foundation model underperformed raw channels by up to 20% on beam prediction; full "
+        ("Problem", "A frozen foundation model underperformed raw channels by up to about 20 percentage points on beam prediction; full "
          "fine-tuning for every scenario is costly."),
         ("Approach", "Rank-4 LoRA adapters on the attention projections, 125K trainable parameters (4.82% of the "
          "total), trained on DeepMIMO ray-traced channels for three cities, then exported to ONNX and quantized."),
         ("Result", "76.8% top-1 on Miami. With 20% of the target city's data, LoRA matched full fine-tuning within "
-         "0.3%. ONNX on CPU averaged 4.0 ms against 22.2 ms for PyTorch on GPU at the same 73.0% accuracy; INT8 "
-         "cut the model size by 69.5% for a 2.5-point drop."),
+         "0.3%. ONNX on CPU averaged 5.05 ms against 17.05 ms for PyTorch on GPU (3.38x, a cross-device comparison) at "
+         "the same 73.0% accuracy; INT8 cut the model size by 69.5% for a 2.5-point drop."),
         ("My part", "All of it."),
     ],
     figs_first=True,
@@ -374,7 +375,7 @@ SIXG = dict(
 SIXG_CARD = dict(slug="6g-lwm-beam-prediction", short="6G beam prediction", title=SIXG["title"],
                  role="Personal project. 2026",
                  summary="LoRA adapters on 4.82% of parameters, then ONNX and INT8 for deployment.",
-                 metric="76.8% top-1; ONNX on CPU 4.0 ms against 22.2 ms on GPU",
+                 metric="76.8% top-1; ONNX on CPU 5.05 ms against 17.05 ms on GPU",
                  stack=["PyTorch", "LoRA", "ONNX"],
                  image="assets/6g-lwm-beam-prediction/04_deployment_benchmark.png", fit=True,
                  alt="Deployment benchmark chart")

@@ -30,7 +30,7 @@ def page(title, description, body, root=""):
 <main id="main" class="wrap">
 {body}
 </main>
-{footer()}
+{footer(root)}
 <script src="{root}assets/site.js" defer></script>
 </body></html>
 """
@@ -48,11 +48,12 @@ def top_bar(root):
             f'</div></header>')
 
 
-def footer():
+def footer(root=""):
     return ('<footer class="wrap">Updated December 2026. '
             '<a href="mailto:nabeegh.as.khan@gmail.com">nabeegh.as.khan@gmail.com</a>, '
             '<a href="https://github.com/nabeegh-khan">GitHub</a>, '
-            '<a href="https://www.linkedin.com/in/nabeeghkhan">LinkedIn</a></footer>')
+            '<a href="https://www.linkedin.com/in/nabeeghkhan">LinkedIn</a>, '
+            f'<a href="{root}assets/Nabeegh_Khan_Resume.pdf">Resume (PDF)</a></footer>')
 
 
 def chips(items):
