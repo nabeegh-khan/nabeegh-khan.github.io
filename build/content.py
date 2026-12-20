@@ -11,8 +11,8 @@ CAIRO = dict(
     title="cAIro: a conversational agent that checks code understanding",
     plain_title="cAIro", role="Research Software Engineer, Master of Engineering project, University of Toronto. "
     "Solo, under Dr. Salma Emara. September 2026 to April 2027",
-    one="A student writes a C or C++ program; the agent then questions them about it, cycling through tracing, "
-    "what-if and follow-up questions, and scores the answers.",
+    one="A student writes a C or C++ program; the agent then questions them about it, asks a follow-up only after "
+    "a wrong, partial or vague answer, and scores the answers.",
     one_plain="A conversational agent that tests students' understanding of the C and C++ programs they wrote.",
     links=[],
     glance=[
@@ -20,7 +20,7 @@ CAIRO = dict(
          "question every student about their own code."),
         ("Approach", "Designed from over 380 papers. A Python backend with sandboxed runs, a job queue and "
          "PostgreSQL, joined to a mobile-first React and Tailwind front end. Answers are scored by an LLM judge "
-         "benchmarked against human scoring (Gwet's AC1)."),
+         "that will be checked against two human co-raters with Gwet's AC1."),
         ("Result", "Deployed live for a January 2027 student pilot, with over 10,000 tests including Playwright "
          "end-to-end tests in CI. The work-in-progress abstract was accepted to the American Society for "
          "Engineering Education (ASEE) 2027 conference."),
@@ -241,7 +241,7 @@ RAG_FLOW = [
                                    "Answer with source citations"]),
 ]
 RAG = dict(
-    slug="3gpp-rag", section="earlier", short="3gpp-rag",
+    slug="3gpp-rag", section="work", short="3gpp-rag",
     title="3gpp-rag: cited answers from 3GPP specifications", plain_title="3gpp-rag",
     role="Personal project, 2026.",
     one="A retrieval-augmented assistant that answers questions about 5G NR specifications and cites the "
@@ -381,5 +381,90 @@ SIXG_CARD = dict(slug="6g-lwm-beam-prediction", short="6G beam prediction", titl
                  alt="Deployment benchmark chart")
 
 PROJECT_PAGES = [CAIRO, JURIS, CC, FC, RAG, ANOM, SIXG]
-WORK_CARDS = [JURIS_CARD, CC_CARD, FC_CARD]
-EARLIER_CARDS = [RAG_CARD, ANOM_CARD, SIXG_CARD]
+
+
+# ---------- Redesign, December 20, 2026: posters, action links and production evidence ----------
+# Evidence is from each repo's README, docs/evidence and GitHub Actions runs, read December 20, 2026
+# (.claude/tmp/walk_20dec/EVIDENCE.json). cAIro's repository is private, so its items name the source file.
+GH_CC = "https://github.com/nabeegh-khan/contentcollab"
+GH_FC = "https://github.com/harunm1/FitnessCoach"
+FC_LIVE = "https://fitness-coach-psi-olive.vercel.app"
+
+CC["evidence"] = [
+    ("CI/CD in GitHub Actions: 10 check jobs, images built per commit, a migration job and a gated rollout.",
+     "Deploy run, December 5, 2026", f"{GH_CC}/actions/runs/47568241250"),
+    ("Automatic rollback shown live: a deliberately broken release made the gate undo web, API and worker "
+     "while the old pods kept serving.", "Rollback record", f"{GH_CC}/blob/main/docs/evidence/2026-11-23-rollback.txt"),
+    ("641 API tests (Jest) and 655 web tests (Vitest) in that deploy run.", "Run log",
+     f"{GH_CC}/actions/runs/47568241250"),
+    ("Kubernetes on DigitalOcean: two-instance CloudNativePG, autoscaling from 2 to 5 API pods, Prometheus and "
+     "Grafana, nightly backup to Spaces and a DigitalOcean Function.", "README", f"{GH_CC}#deployment-information"),
+    ("Database failover checked in CI.", "Workflow", f"{GH_CC}/blob/main/.github/workflows/db-failover.yml"),
+]
+FC["evidence"] = [
+    ("CI on every pull request: format, lint, type check, unit and integration tests against PostgreSQL 16, a "
+     "production build and Playwright end-to-end tests.", "Workflow", f"{GH_FC}/blob/main/.github/workflows/ci.yml"),
+    ("3,987 unit, 263 integration and 75 end-to-end tests; green on main on December 6, 2026.", "CI run",
+     f"{GH_FC}/actions/runs/47716470387"),
+    ("Deployed on Vercel with Neon PostgreSQL: each push to main redeploys and applies migrations, and each pull "
+     "request gets a preview with its own database branch.", "README", f"{GH_FC}#8-deployment-information"),
+    ("Advanced feature I built: the external AI API, Groq with Gemini failover and every plan checked by a verifier "
+     "in code. Recorded replies replay 10 of 10 in CI; the live chain scored 9 of 10 on October 30.",
+     "Coach evaluation", f"{GH_FC}/blob/main/docs/COACH_EVAL.md"),
+    ("Teammate-built advanced feature: Better Auth with four access tiers and Stripe test-mode billing.",
+     "Accounts", f"{GH_FC}/blob/main/docs/ACCOUNTS.md"),
+]
+CAIRO["evidence"] = [
+    ("Deployed on a DigitalOcean droplet in Toronto with Docker Compose and automatic HTTPS, live for the "
+     "January 11 to 15, 2027 pilot.", "Private repository: docs/DEPLOY.md", ""),
+    ("Pull-based release: the server follows a tag that moves only after green tests, and a failed health check "
+     "puts the previous release back.", "backend/deploy/deploy.sh", ""),
+    ("8,976 backend, 1,667 page unit and 151 browser tests on December 13, 2026.", "docs/reports/DR3_REPORT.md", ""),
+    ("Student page CI: type check, component tests with axe-core accessibility checks, and Playwright browser "
+     "tests against the real API (five shards on full runs).", ".github/workflows/frontend.yml", ""),
+    ("ASEE 2027 work-in-progress abstract accepted (November 9, 2026).", "docs/README_FULL.md", ""),
+]
+
+for _card, _page, _poster, _acts in (
+    (CAIRO_CARD, CAIRO, "assets/cairo/cairo_hero_20s_poster.jpg",
+     [("demo", "Demo", "projects/cairo.html#demo")]),
+    (JURIS_CARD, JURIS, "assets/jurisengine/je_card_loop_poster.jpg",
+     [("code", "Source code", "https://github.com/nabeegh-khan/jurisengine"),
+      ("demo", "Demo", "projects/jurisengine.html#demo")]),
+    (CC_CARD, CC, "assets/contentcollab/contentcollab_hero_22s_poster.jpg",
+     [("code", "Source code", GH_CC), ("demo", "Demo", "projects/contentcollab.html#demo")]),
+    (FC_CARD, FC, "assets/fitnesscoach/fc_coach_loop_poster.jpg",
+     [("code", "Source code", GH_FC), ("demo", "Live demo", FC_LIVE)]),
+    (RAG_CARD, RAG, "assets/3gpp-rag/3gpp-rag_hero_25s_poster.jpg",
+     [("code", "Source code", "https://github.com/nabeegh-khan/3gpp-rag"),
+      ("demo", "Demo", "https://youtu.be/tEcylKm4xwk")]),
+):
+    _card["poster"] = _poster
+    _card["acts"] = _acts
+    _card["evidence"] = _page.get("evidence", [])
+    _page["card"] = _card
+
+ANOM_CARD.update(loop="assets/real-time-anomaly-mlops/anomaly_figures_loop.mp4",
+                 poster="assets/real-time-anomaly-mlops/anomaly_figures_loop_poster.jpg",
+                 media_note="Figures from the notebooks, 3 seconds each",
+                 alt="Slideshow of the project's figures: series, error distributions, loss curve, API response, "
+                     "drift table",
+                 acts=[("code", "Source code", "https://github.com/nabeegh-khan/real-time-anomaly-mlops")])
+SIXG_CARD.update(loop="assets/6g-lwm-beam-prediction/sixg_figures_loop.mp4",
+                 poster="assets/6g-lwm-beam-prediction/sixg_figures_loop_poster.jpg",
+                 media_note="Figures from the notebooks, 3 seconds each",
+                 alt="Slideshow of the project's figures: dataset, baselines, LoRA rank ablation, transfer, "
+                     "deployment benchmark",
+                 acts=[("code", "Source code", "https://github.com/nabeegh-khan/6g-lwm-beam-prediction")])
+FC["links"] = [("Repository", GH_FC), ("Live demo", FC_LIVE)]
+CC["links"] = [("Repository", GH_CC)]
+for _c in (CC_CARD, FC_CARD):
+    _c["stack"] = {"contentcollab": ["Kubernetes", "DigitalOcean", "Node.js", "TypeScript", "Socket.IO",
+                                     "PostgreSQL", "Redis", "GitHub Actions", "Prometheus"],
+                   "fitnesscoach": ["Next.js", "TypeScript", "Prisma", "Neon PostgreSQL", "Vercel",
+                                    "Groq and Gemini", "Playwright", "GitHub Actions"]}[_c["slug"]]
+WORK_CARDS = [JURIS_CARD, CC_CARD, FC_CARD, RAG_CARD]
+EARLIER_CARDS = [ANOM_CARD, SIXG_CARD]
+
+ANOM["card"] = ANOM_CARD
+SIXG["card"] = SIXG_CARD

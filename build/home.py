@@ -1,105 +1,141 @@
-"""Home page sections: hero, current research, work, experience, education."""
-from render import project_card, chips
-from content import CAIRO_CARD, WORK_CARDS, EARLIER_CARDS
+"""Home page: hero, how I build, current research, selected work, earlier projects, skills, experience,
+education and credentials. Every figure comes from the master resume or a repository on origin/main."""
+from html import escape
 
-HERO = """<section class="hero" aria-label="Introduction">
+from render import project_card, chips, flow, loop_video, evidence, action_links, RESUME
+from content import CAIRO_CARD, WORK_CARDS, EARLIER_CARDS
+from timeline import timeline
+
+AVAILABILITY = "Part time from January 2027 &middot; Full time from May 2027"
+
+HERO = f"""<section class="hero" aria-label="Introduction">
 <img class="face" src="assets/site/headshot.jpg" width="200" height="200" alt="Nabeegh Khan">
 <div><h1>Nabeegh Khan</h1>
-<p class="lede">Research software engineer building LLM systems, conversational AI agents and full-stack
-applications, and measuring them against human judgment.</p>
-<p class="meta">Master of Engineering, Electrical and Computer Engineering, University of Toronto, expected April
-2027. Nearly six years of professional engineering before that. Cambridge, Ontario.</p>
-<div class="avail">Part time from January 2027 &middot; Full time from May 3, 2027</div>
-<div class="links"><a class="btn primary" href="mailto:nabeegh.as.khan@gmail.com">Email</a>
-<a class="btn" href="https://www.linkedin.com/in/nabeeghkhan">LinkedIn</a>
-<a class="btn" href="https://github.com/nabeegh-khan">GitHub</a>
-<a class="btn" href="assets/Nabeegh_Khan_Resume.pdf">Resume (PDF)</a></div></div></section>"""
+<p class="lede">Research software engineer. I am building <a href="projects/cairo.html">cAIro</a>, my Master of
+Engineering project: a conversational agent that questions students about the C and C++ programs they wrote, deployed
+live for a January 2027 pilot. At the AI-M Program I build an LLM pipeline that extracts depression, PTSD and anxiety
+evidence from clinical interviews, with every quote checked in code. Shortlisted for the Vector Institute FastLane
+program, I built <a href="projects/jurisengine.html">JurisEngine</a> in five days.</p>
+<p class="meta">Master of Engineering, Electrical and Computer Engineering, University of Toronto, expected April 2027.
+Nearly six years of professional engineering before that. Cambridge, Ontario.</p>
+<p class="avail">{AVAILABILITY}</p>
+<div class="links"><a class="btn primary" href="mailto:nabeegh.as.khan@gmail.com">Email me</a>
+<a class="btn" href="{RESUME}">Resume</a></div></div></section>"""
 
-AIM = """<article class="rcard"><h3>LLM evidence extraction from clinical interviews</h3>
-<div class="role">Research Software Engineer, Artificial Intelligence for Mental Health (AI-M) Program, University of
-Toronto, with Unity Health Toronto and University Health Network. September 2026 to present</div>
-<ul><li>Building, with one other researcher under Dr. Bazen Teferra, an LLM pipeline that extracts evidence for
-depression (PHQ-8), PTSD (PCL-C) and anxiety (GAD-7) items from clinical interview transcripts, toward publication.</li>
-<li>Prompts quote the transcript exactly, checked in code, and abstain on unclear answers. Prompt v10 on the 17
-validation sessions: recall 0.859 (below the 0.88 rule set in advance) and precision 0.546 against a
-psychiatrist-annotated key, with the 28 test sessions untouched. A two-rater audit of one session found 22 of 22
-entries correct.</li>
-<li>Temperature scaling fitted on 46 tuning sessions cut expected calibration error from 0.24 to 0.05 on the
-17 validation sessions.</li>
-<li>Production practice: a hashed run configuration, retry with a fallback model, a run registry that bisects
-prompt versions, synthetic interviews as regression tests, and over 300 tests as a required CI check.</li></ul>
-{chips}<p class="note">Clinical data, so there are no screenshots, and the repository is private.</p></article>"""
-
-ISTEP = """<article class="rcard"><h3>Engineering education research</h3>
-<div class="role">Research Assistant, Institute for Studies in Transdisciplinary Engineering Education and Practice
-(ISTEP), University of Toronto, with Dr. Qin Liu. May to August 2025, May to August 2026, and September 2026 to March
-2027 (contract ends March 2027)</div>
-<ul><li>Co-writing a full ASEE 2027 research paper (abstract accepted) comparing undeclared and direct-entry students
-over 2024 to 2026 with Fisher's exact, Mann-Whitney U and equivalence tests.</li>
-<li>Coded the themes of 142 open-ended comments, screened from 16,555 survey responses with an LLM.</li>
-<li>Summer 2026: linked 723 student records across three Faculty surveys in Python and presented solo at the
-University of Toronto Engineering Research Conference (UTERC) 2026.</li>
-<li>Summer 2025: analysed generative AI adoption among 124 engineering students (82% had adopted ChatGPT) and
-presented the poster solo at UTERC 2025.</li></ul>
-{chips}</article>"""
-
-# (when, title and organisation, description)
-EXPERIENCE = [
-    ("September 2026 to present", "Research Software Engineer, AI-M Program, University of Toronto",
-     "LLM evidence extraction from clinical interview transcripts, with calibration and a required CI check."),
-    ("September 2026 to April 2027", "Research Software Engineer, Master of Engineering project, University of Toronto",
-     "cAIro, a conversational agent that checks students' understanding of the code they wrote."),
-    ("May to August 2025, May to August 2026, September 2026 to March 2027",
-     "Research Assistant, Engineering Education Research, ISTEP, University of Toronto",
-     "Survey analysis and an ASEE 2027 paper with Dr. Qin Liu."),
-    ("March 2022 to April 2024", "Design Engineer, Electrical and Instrumentation and Control, NPX (Nuclear Promise X)",
-     "Led client projects as engineering lead and client point of contact, writing specifications and technical "
-     "evaluations under CSA N299.1 and N286."),
-    ("March 2020 to March 2022", "Project Engineering Lead, Electrical and Instrumentation and Control, Tetra Tech",
-     "Held technical ownership as single point of contact across nine concurrent client projects, reporting daily "
-     "and weekly."),
-    ("September 2019 to February 2020", "Business Analyst, Project Management, S.i. Systems",
-     "Client: Toronto Hydro."),
-    ("May 2018 to August 2018", "Senior Technical Student, Design and Construction West, Toronto Hydro",
-     "Etobicoke office."),
-    ("May 2017 to May 2018", "Senior Technical Student, Distribution Grid Operations, Toronto Hydro",
-     "Downtown head office."),
+# (what, how it shows) for the "How I build" strip
+HOW = [
+    ("Tested", "Over 10,000 tests on cAIro, over 300 as a required CI check on AI-M, and unit, integration and "
+               "end-to-end suites in CI on FitnessCoach and ContentCollab."),
+    ("Deployed", "ContentCollab on Kubernetes with automatic rollback, FitnessCoach on Vercel and Neon, and cAIro "
+                 "live for its January 2027 pilot."),
+    ("Measured against people", "AI-M against a psychiatrist-annotated key, with a two-rater audit; cAIro's "
+                                "LLM judge is set up to be checked against two human co-raters with Gwet's AC1."),
+    ("Accepted and presented", "Two ASEE 2027 abstracts accepted (cAIro and engineering education research), and talks at the "
+                  "University of Toronto Engineering Research Conference in 2025 and 2026."),
 ]
 
-EDUCATION = """<div class="two"><article class="rcard"><h3>Education</h3><ul>
-<li>Master of Engineering, Electrical and Computer Engineering, University of Toronto. Emphasis in Data Analytics and
-Machine Learning. GPA 3.94/4.0. Expected April 2027</li>
-<li>Master of Engineering Management, University of Ottawa. Focus in Data Analytics and Product Innovation. CGPA
-9.4/10. December 2024</li>
-<li>EE284A Introduction to Internet of Things, Stanford University (graduate, online, Spring 2024). One of 10 students admitted globally to Dr. Fouad Tobagi's Spring 2024 class through the Stanford non-degree program. Independent 37-page survey of IoT wireless technologies through 5G and 6G, defended in a 20-minute presentation. Grade A+.</li>
-<li>Bachelor of Engineering, Electrical Engineering, Toronto Metropolitan University. April 2019</li></ul></article>
-<article class="rcard"><h3>Certificates and licences</h3><ul>
-<li>Machine Learning Summer School 2026, Cohere Labs Open Science Community</li>
-<li>Supervised Machine Learning, and Python for Machine Learning, WatSPEED, University of Waterloo</li>
-<li>Professional Engineer (P.Eng), Professional Engineers Ontario</li>
-<li>Project Management Professional (PMP), Project Management Institute</li></ul></article></div>"""
+AIM_FLOW = [("Pipeline", ["Interview transcript", "LLM extracts evidence per questionnaire item",
+                          "Exact quote checked in code", "Abstains on unclear answers", "Calibrated confidence",
+                          "Scored against a psychiatrist's key"])]
+AIM_METRICS = ["Recall 0.859, prompt v10, 17 validation sessions", "Precision 0.546",
+               "Calibration error 0.24 to 0.05 with temperature scaling (prompt v6)", "22 of 22 entries correct in a two-rater audit of one session",
+               "28 test sessions untouched", "Over 300 tests, a required CI check"]
+ISTEP_METRICS = ["ASEE 2027 research paper, abstract accepted", "142 comments coded, screened from 16,555 responses",
+                 "723 student records linked across three surveys", "124 students surveyed: 82% had adopted ChatGPT",
+                 "Presented solo at UTERC 2025 and 2026"]
+
+SKILLS = [  # grouped from the master resume's skills rows only
+    ("Languages", ["Python", "TypeScript", "JavaScript", "SQL"]),
+    ("ML and LLMs", ["PyTorch", "Hugging Face Transformers", "PEFT and LoRA", "scikit-learn", "spaCy", "pandas",
+                     "NumPy", "SciPy", "ONNX and INT8", "OpenAI and OpenRouter APIs", "Structured outputs",
+                     "RAG", "ChromaDB", "RAGAS", "LLM-as-judge", "Temperature scaling", "Gwet's AC1"]),
+    ("Data and MLOps", ["FastAPI", "Pydantic", "Celery and Redis", "Docker", "MLflow", "Weights & Biases",
+                        "DuckDB", "dbt", "Spark SQL"]),
+    ("Web and Cloud", ["Node.js", "Express", "Next.js", "React", "shadcn/ui", "PostgreSQL", "Supabase", "Prisma",
+                       "Vercel", "Kubernetes", "Prometheus and Grafana", "Ubuntu Linux"]),
+    ("Practice", ["GitHub Actions CI", "pytest", "Code review", "Runbooks and decision records",
+                  "Held-out splits and ablations", "Error analysis", "Claude Code, test-first"]),
+]
+
+EDUCATION = [
+    ("Master of Engineering, Electrical and Computer Engineering, University of Toronto",
+     "GPA 3.94/4.0. Expected April 2027"),
+    ("Master of Engineering Management, University of Ottawa", "CGPA 9.4/10. December 2024"),
+    ("Bachelor of Engineering, Electrical Engineering, Toronto Metropolitan University", "April 2019"),
+]
+CREDENTIALS = [
+    "EE284A Introduction to IoT, Stanford (graduate, Spring 2024), A+. One of 10 admitted globally to "
+    "Dr. Fouad Tobagi's class.",
+    "Professional Engineer (P.Eng), Professional Engineers Ontario.",
+    "Project Management Professional (PMP), Project Management Institute.",
+    "Machine Learning Summer School 2026, Cohere Labs Open Science Community.",
+    "Supervised Machine Learning, and Python for Machine Learning, WatSPEED, University of Waterloo.",
+]
 
 
-def timeline():
-    items = "".join(f'<li><span class="when">{w}</span><span class="what">{t}</span>'
-                    f'<span class="desc">{d}</span></li>' for w, t, d in EXPERIENCE)
-    return f'<ol class="timeline" reversed>{items}</ol>'
+def how_strip():
+    items = "".join(f"<li><b>{w}</b><span>{d}</span></li>" for w, d in HOW)
+    return f'<section class="how" aria-label="How I build"><h2>How I build</h2><ul>{items}</ul></section>'
+
+
+def research_card(role, project, org, dates, body, media="", extra=""):
+    return (f'<article class="rcard">{media}<div class="rtext"><h3>{role}</h3>'
+            f'<p class="rproj">{project}</p><p class="role">{org}. {dates}</p>{body}{extra}</div></article>')
+
+
+def research():
+    cairo = research_card(
+        "Research Software Engineer", '<a href="projects/cairo.html">cAIro</a>, Master of Engineering project',
+        "University of Toronto, with Dr. Salma Emara", "September 2026 to April 2027",
+        f'<p>{CAIRO_CARD["summary"]}</p><div class="metric">{CAIRO_CARD["metric"]}</div>',
+        media=f'<div class="rmedia">{loop_video(CAIRO_CARD["loop"], CAIRO_CARD["poster"], CAIRO_CARD["alt"])}</div>',
+        extra=evidence(CAIRO_CARD["evidence"][:4], "Production evidence")
+        + chips(["Python", "FastAPI", "Celery and Redis", "PostgreSQL", "React", "Playwright", "Docker"])
+        + action_links(CAIRO_CARD["acts"] + [("doc", "Case study", "projects/cairo.html")]))
+    aim = research_card(
+        "Research Software Engineer", "LLM evidence extraction from clinical interviews",
+        "AI-M Program, University of Toronto, with Unity Health Toronto and University Health Network",
+        "September 2026 to present",
+        "<p>Built with one other researcher under Dr. Bazen Teferra, toward publication. Clinical data, so the "
+        "repository is private and the picture is the pipeline, not the data.</p>",
+        media=f'<div class="rmedia diagram">{flow(AIM_FLOW)}</div>',
+        extra=f'<ul class="mchips">{"".join(f"<li>{escape(m)}</li>" for m in AIM_METRICS)}</ul>'
+        + chips(["Python", "LLM APIs", "Pydantic", "Calibration", "pytest", "GitHub Actions"]))
+    istep = research_card(
+        "Research Assistant", "Engineering education research",
+        "ISTEP, University of Toronto, with Dr. Qin Liu",
+        "May to August 2025, May to August 2026, and September 2026 to March 2027",
+        "<p>Survey analysis comparing undeclared and direct-entry engineering students with Fisher's exact, "
+        "Mann-Whitney U and equivalence tests.</p>",
+        extra=f'<ul class="mchips">{"".join(f"<li>{escape(m)}</li>" for m in ISTEP_METRICS)}</ul>'
+        + chips(["Python", "pandas", "SciPy", "Equivalence testing", "Qualitative coding"]))
+    return cairo + aim + istep
+
+
+def skills():
+    groups = "".join(f'<div class="sgroup"><h3>{g}</h3>{chips(items)}</div>' for g, items in SKILLS)
+    return f'<div class="skills">{groups}</div>'
+
+
+def education():
+    edu = "".join(f"<li><b>{escape(t)}</b> <span>{escape(d)}</span></li>" for t, d in EDUCATION)
+    cred = "".join(f"<li>{escape(c)}</li>" for c in CREDENTIALS)
+    return (f'<div class="two"><div><h2 id="education">Education</h2><ul class="plain">{edu}</ul></div>'
+            f'<div><h2 id="credentials">Credentials</h2><ul class="plain">{cred}</ul></div></div>')
 
 
 def home_body():
-    research = (project_card(CAIRO_CARD)
-                + AIM.format(chips=chips(["LLM APIs", "Calibration", "pytest", "GitHub Actions"]))
-                + ISTEP.format(chips=chips(["pandas", "SciPy", "Equivalence testing", "Qualitative coding"])))
-    return (HERO
+    return (HERO + how_strip()
             + '<section class="block" id="research"><h2>Current research</h2>'
               '<p class="intro">Three research roles at the University of Toronto.</p>'
-              f'<div class="research">{research}</div></section>'
+              f'<div class="research">{research()}</div></section>'
             + '<section class="block" id="work"><h2>Selected work</h2>'
-              '<p class="intro">Each clip is a muted cut of the real system answering. Open a project for the '
-              'problem, approach, result and my part, with the demo, screenshots and figures.</p>'
+              '<p class="intro">Production-ready, with the evidence linked. Each clip is a muted cut of the real '
+              'system; open a case study for the problem, approach, result and my part.</p>'
               '<div class="work">' + "".join(project_card(c) for c in WORK_CARDS) + "</div></section>"
             + '<section class="block" id="earlier"><h2>Earlier machine learning projects</h2>'
               '<p class="intro">Personal projects, 2026.</p>'
               '<div class="small-grid">' + "".join(project_card(c) for c in EARLIER_CARDS) + "</div></section>"
+            + f'<section class="block" id="skills"><h2>Skills and technologies</h2>{skills()}</section>'
             + f'<section class="block" id="experience"><h2>Experience</h2>{timeline()}</section>'
-            + f'<section class="block" id="education"><h2>Education and credentials</h2>{EDUCATION}</section>')
+            + f'<section class="block">{education()}</section>')

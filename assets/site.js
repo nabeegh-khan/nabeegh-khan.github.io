@@ -1,5 +1,5 @@
-// Theme toggle and reduced-motion handling. The theme itself is set before
-// first paint by the inline snippet in each page's <head>.
+// Theme toggle and preview loops. The theme itself is set before first paint by the inline snippet in each
+// page's <head>.
 (function () {
   var root = document.documentElement;
   var button = document.getElementById('theme');
@@ -17,10 +17,25 @@
       label();
     });
   }
-  // People who ask for reduced motion get still cards; the clip stays playable on click.
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('video[autoplay]').forEach(function (v) {
-      v.removeAttribute('autoplay'); v.pause(); v.controls = true;
-    });
+
+  // Preview loops play only while on screen. Under reduced motion they stay on their poster frame, with
+  // controls so the clip can still be played on purpose.
+  var loops = document.querySelectorAll('video[data-loop]');
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still || !('IntersectionObserver' in window)) {
+    loops.forEach(function (v) { v.controls = true; v.preload = 'metadata'; });
+    return;
   }
+  var seen = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) {
+        var p = v.play();
+        if (p && p.catch) p.catch(function () { v.controls = true; });
+      } else {
+        v.pause();
+      }
+    });
+  }, { threshold: 0.35 });
+  loops.forEach(function (v) { seen.observe(v); });
 })();

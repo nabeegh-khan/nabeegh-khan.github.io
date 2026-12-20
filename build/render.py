@@ -1,5 +1,8 @@
 """HTML templates. Each function renders one piece of a page from plain data."""
 from html import escape
+from icons import icon_links, CODE, PLAY, DOC
+
+RESUME = "assets/Nabeegh_Khan_Resume.pdf"
 
 THEME_BOOT = (
     "<script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}"
@@ -20,6 +23,7 @@ def page(title, description, body, root=""):
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(description)}">
 {THEME_BOOT}
@@ -39,42 +43,65 @@ def page(title, description, body, root=""):
 def top_bar(root):
     nav = "".join(
         f'<a href="{root}index.html#{anchor}">{label}</a>'
-        for anchor, label in (("research", "Research"), ("work", "Work"),
+        for anchor, label in (("research", "Research"), ("work", "Work"), ("skills", "Skills"),
                               ("experience", "Experience"), ("education", "Education"))
     )
     return (f'<header class="bar"><div class="wrap"><a class="home" href="{root}index.html">Nabeegh Khan</a>'
-            f'<nav aria-label="Sections">{nav}</nav>'
+            f'<nav aria-label="Sections">{nav}</nav>{icon_links()}'
+            f'<a class="btn resume" href="{root}{RESUME}">Resume</a>'
             f'<button class="theme" id="theme" type="button" aria-label="Switch theme">{SUN}{MOON}</button>'
             f'</div></header>')
 
 
 def footer(root=""):
-    return ('<footer class="wrap">Updated December 2026. '
-            '<a href="mailto:nabeegh.as.khan@gmail.com">nabeegh.as.khan@gmail.com</a>, '
-            '<a href="https://github.com/nabeegh-khan">GitHub</a>, '
-            '<a href="https://www.linkedin.com/in/nabeeghkhan">LinkedIn</a>, '
-            f'<a href="{root}assets/Nabeegh_Khan_Resume.pdf">Resume (PDF)</a></footer>')
+    return (f'<footer><div class="wrap"><span>Nabeegh Khan. Updated December 2026.</span>{icon_links()}'
+            f'<a href="{root}{RESUME}">Resume</a></div></footer>')
 
 
 def chips(items):
     return '<div class="chips">' + "".join(f"<span>{escape(i)}</span>" for i in items) + "</div>"
 
 
+def loop_video(src, poster, alt, root=""):
+    """A muted preview loop. site.js plays it only while it is on screen and never under reduced motion."""
+    return (f'<video src="{root}{src}" poster="{root}{poster}" muted loop playsinline preload="none" '
+            f'data-loop aria-label="{escape(alt)}"></video>')
+
+
 def card_media(card, root):
     if card.get("loop"):
-        return (f'<video src="{root}{card["loop"]}" autoplay muted loop playsinline preload="metadata" '
-                f'aria-label="{escape(card["alt"])}"></video>')
+        return loop_video(card["loop"], card["poster"], card["alt"], root)
     cls = ' class="fit"' if card.get("fit") else ""
     return f'<img{cls} src="{root}{card["image"]}" alt="{escape(card["alt"])}" loading="lazy">'
+
+
+def action_links(links):
+    """links: list of (kind, label, url); kind is code, demo or doc."""
+    icon = {"code": CODE, "demo": PLAY, "doc": DOC}
+    return ('<div class="acts">' + "".join(
+        f'<a href="{u}">{icon[k]}<span>{escape(t)}</span></a>' for k, t, u in links) + "</div>") if links else ""
+
+
+def evidence(items, heading="Advanced features and production evidence"):
+    """items: list of (claim html, evidence label, url or '')."""
+    if not items:
+        return ""
+    rows = "".join(f'<li>{c}' + (f' <a href="{u}">{escape(lbl)}</a>' if u else
+                                  (f' <span class="src">{escape(lbl)}</span>' if lbl else "")) + "</li>"
+                   for c, lbl, u in items)
+    return f'<div class="evidence"><h4>{heading}</h4><ul>{rows}</ul></div>'
 
 
 def project_card(card, root=""):
     href = f'{root}projects/{card["slug"]}.html'
     metric = f'<div class="metric">{card["metric"]}</div>' if card.get("metric") else ""
-    return (f'<article class="proj"><div class="media">{card_media(card, root)}</div>'
+    label = f'<div class="media-note">{card["media_note"]}</div>' if card.get("media_note") else ""
+    ev = evidence(card.get("evidence", [])[:4], "Production evidence") if card.get("evidence") else ""
+    return (f'<article class="proj"><div class="media">{card_media(card, root)}{label}</div>'
             f'<div class="text"><h3><a href="{href}">{card["title"]}</a></h3>'
-            f'<div class="role">{card["role"]}</div><div>{card["summary"]}</div>{metric}'
-            f'{chips(card["stack"])}<a class="more" href="{href}">Case study: {card["short"]}</a></div></article>')
+            f'<div class="role">{card["role"]}</div><p>{card["summary"]}</p>{metric}{ev}'
+            f'{chips(card["stack"])}'
+            f'{action_links(card.get("acts", []) + [("doc", "Case study", href)])}</div></article>')
 
 
 def figure(item, root):
@@ -95,7 +122,8 @@ def gallery(heading, intro, items, root, extra=""):
     if not items and not extra:
         return ""
     lead = f'<p class="intro">{intro}</p>' if intro else ""
-    return (f'<section class="gallery"><h2>{heading}</h2>{lead}{extra}'
+    sid = heading.split()[0].lower()
+    return (f'<section class="gallery" id="{sid}"><h2>{heading}</h2>{lead}{extra}'
             + "".join(figure(i, root) for i in items) + "</section>")
 
 
@@ -125,12 +153,17 @@ def media_sections(p, root):
 
 def project_page(p):
     root = "../"
-    links = "".join(f'<a class="btn" href="{u}">{t}</a>' for t, u in p.get("links", []))
-    links_html = f'<div class="links">{links}</div>' if links else ""
+    links_html = action_links([("demo" if "Demo" in t or "demo" in t else "code", t, u)
+                               for t, u in p.get("links", [])])
     glance = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in p["glance"])
+    card = p.get("card") or {}
+    note = f'<div class="media-note">{card["media_note"]}</div>' if card.get("media_note") else ""
+    preview = (f'<div class="preview">{loop_video(card["loop"], card["poster"], card["alt"], root)}{note}</div>'
+               if card.get("loop") else "")
     body = (f'<p class="crumb"><a href="{root}index.html#{p["section"]}">Back to all work</a></p>'
             f'<div class="phead"><h1>{p["title"]}</h1><p class="one">{p["one"]}</p>'
             f'<div class="role">{p["role"]}</div></div>{links_html}'
-            f'{p.get("callout", "")}<dl class="glance">{glance}</dl>{chips(p["stack"])}'
+            f'{p.get("callout", "")}{preview}<dl class="glance">{glance}</dl>{chips(p["stack"])}'
+            f'{evidence(p.get("evidence", []))}'
             + "".join(media_sections(p, root)))
     return page(f'{p["plain_title"]} | Nabeegh Khan', p["one_plain"], body, root)
