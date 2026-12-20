@@ -184,7 +184,7 @@ FC = dict(
     one="A training app where a quiz gives a verified weekly plan, sessions are logged, and an LLM coach answers "
     "questions about the user's own plan and history.",
     one_plain="An AI fitness coach web application with a verified plan and a guarded LLM coach.",
-    links=[("Repository", "https://github.com/nabeegh-khan/FitnessCoach")],
+    links=[("Repository", "https://github.com/harunm1/FitnessCoach")],
     glance=[
         ("Problem", "An LLM can write a plan that looks right but names exercises the app does not have, or approve "
          "an unsafe load. A coach is only useful if code checks what the model says."),
