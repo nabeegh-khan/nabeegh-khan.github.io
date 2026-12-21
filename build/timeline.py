@@ -52,6 +52,8 @@ ENTRIES = [
     ("Education", "University of Ottawa", EDUCATION[2][1], EDUCATION[2][2], "2023-05"),
     ("Engineering", "NPX (Nuclear Promise X)", "Design Engineer, Electrical and Instrumentation and Control",
      "March 2022 to April 2024", "2022-03"),
+    ("Engineering", "S.i. Systems", "Business Analyst, Project Management (client: Toronto Hydro)",
+     "September 2019 to February 2020", "2019-09"),
     ("Engineering", "Tetra Tech", "Project Engineering Lead, Electrical and Instrumentation and Control",
      "March 2020 to March 2022", "2020-03"),
     ("Education", "Toronto Metropolitan University", EDUCATION[3][1], EDUCATION[3][2], "2014-09"),
@@ -70,10 +72,11 @@ SPANS = {  # title -> (start (y, m), end (y, m)) for the lane chart
     "ISTEP|2026-05": ((2026, 5), (2026, 8)),
     "ISTEP|2025-05": ((2025, 5), (2025, 8)),
     "University of Toronto": ((2025, 1), (2027, 4)),
-    "Stanford University": ((2024, 4), (2024, 6)),
+    "Stanford University": ((2024, 4), (2024, 9)),  # drawn wider than the term so the label reads; tooltip has the dates
     "University of Ottawa": ((2023, 5), (2024, 12)),
     "NPX (Nuclear Promise X)": ((2022, 3), (2024, 4)),
     "Tetra Tech": ((2020, 3), (2022, 2)),
+    "S.i. Systems": ((2019, 9), (2020, 2)),
     "Toronto Metropolitan University": ((2019, 1), (2019, 4)),
 }
 LANES = ["Research", "Project", "Education", "Engineering"]
