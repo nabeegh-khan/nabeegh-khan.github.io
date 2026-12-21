@@ -58,8 +58,71 @@ ENTRIES = [
 ]
 
 
+# Desktop: a lane chart (one lane per kind, bars spanning their dates, overlaps stacked). 2025 on is drawn four
+# times wider than 2019 to 2024 so the dense recent work stays readable. Phones get the dated list instead.
+SPANS = {  # title -> (start (y, m), end (y, m)) for the lane chart
+    "cAIro, Master of Engineering project": ((2026, 9), (2027, 4)),
+    "AI-M Program": ((2026, 9), (2027, 4)),
+    "ISTEP|2026-09": ((2026, 9), (2027, 3)),
+    "JurisEngine": ((2026, 11), (2026, 12)),
+    "ContentCollab": ((2026, 10), (2026, 12)),
+    "FitnessCoach": ((2026, 10), (2026, 12)),
+    "ISTEP|2026-05": ((2026, 5), (2026, 8)),
+    "ISTEP|2025-05": ((2025, 5), (2025, 8)),
+    "University of Toronto": ((2025, 1), (2027, 4)),
+    "Stanford University": ((2024, 4), (2024, 6)),
+    "University of Ottawa": ((2023, 5), (2024, 12)),
+    "NPX (Nuclear Promise X)": ((2022, 3), (2024, 4)),
+    "Tetra Tech": ((2020, 3), (2022, 3)),
+    "Toronto Metropolitan University": ((2019, 1), (2019, 4)),
+}
+LANES = ["Research", "Project", "Education", "Engineering"]
+LANE_NAMES = {"Research": "Research", "Project": "Projects", "Education": "Education", "Engineering": "Engineering"}
+
+
+def _m(y, mo):
+    """Months from January 2019, with 2025 onward weighted four times."""
+    k = (y - 2019) * 12 + (mo - 1)
+    return k if k < 72 else 72 + (k - 72) * 4
+
+
+_TOTAL = _m(2027, 5)
+
+
+def _key(t, start):
+    return f"{t}|{start}" if t == "ISTEP" else t
+
+
+def gantt():
+    lanes = ""
+    for lane in LANES:
+        rows = []  # list of end positions per sub-row
+        bars = ""
+        for k, t, x, d, start in ENTRIES:
+            if k != lane:
+                continue
+            (sy, sm), (ey, em) = SPANS[_key(t, {"9999-1": "2026-09"}.get(start, start))]
+            a, b = _m(sy, sm), _m(ey, em) + (4 if ey >= 2025 else 1)
+            r = next((i for i, end in enumerate(rows) if end <= a), None)
+            if r is None:
+                rows.append(b); r = len(rows) - 1
+            else:
+                rows[r] = b
+            short = t.split(",")[0].replace(" (Nuclear Promise X)", "").replace("University of ", "U of ")
+            short = {"Toronto Metropolitan University": "TMU", "Stanford University": "Stanford",
+                     "U of Toronto": "U of T MEng", "U of Ottawa": "uOttawa MEM", "AI-M Program": "AI-M"}.get(short, short)
+            bars += (f'<div class="gbar g-{lane.lower()}" style="left:{a / _TOTAL * 100:.2f}%;'
+                     f'width:{(b - a) / _TOTAL * 100:.2f}%;top:{r * 30}px" title="{escape(t)}: {escape(x)}. {escape(d)}">'
+                     f'<span>{escape(short)}</span></div>')
+        lanes += (f'<div class="glane"><div class="glabel">{LANE_NAMES[lane]}</div>'
+                  f'<div class="gtrack" style="height:{max(1, len(rows)) * 30}px">{bars}</div></div>')
+    ticks = "".join(f'<span style="left:{_m(y, 1) / _TOTAL * 100:.2f}%">{y}</span>' for y in range(2019, 2028))
+    return (f'<div class="gantt" aria-hidden="true">{lanes}<div class="glane"><div class="glabel"></div>'
+            f'<div class="gaxis">{ticks}</div></div></div>')
+
+
 def timeline():
     rows = sorted(ENTRIES, key=lambda e: e[4], reverse=True)
     items = "".join(f'<li><time>{escape(d)}</time><b>{escape(t)} <em class="kind">{escape(k)}</em></b>'
                     f'<span>{escape(x)}</span></li>' for k, t, x, d, _ in rows)
-    return f'<div class="tl-side tl-one"><ol>{items}</ol></div>'
+    return gantt() + f'<div class="tl-side tl-one"><ol>{items}</ol></div>'

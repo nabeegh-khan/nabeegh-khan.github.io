@@ -236,3 +236,14 @@ footer .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 
 .tl-one{max-width:var(--measure,760px)}
 .kind{font-style:normal;font-weight:500;font-size:.75rem;color:var(--muted);border:1px solid var(--rule);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.gantt{margin:8px 0 28px}
+.glane{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start;margin-bottom:10px}
+.glabel{font-size:.85rem;color:var(--muted);padding-top:5px}
+.gtrack{position:relative;border-left:1px solid var(--rule)}
+.gbar{position:absolute;height:26px;border-radius:6px;padding:0 8px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;font-size:.78rem;color:#fff;cursor:default}
+.gbar span{overflow:hidden;text-overflow:ellipsis}
+.g-research{background:#2f6fb0}.g-project{background:#2e8b6e}.g-education{background:#8a5cb8}.g-engineering{background:#a06a2c}
+.gaxis{position:relative;height:18px;border-top:1px solid var(--rule)}
+.gaxis span{position:absolute;top:2px;font-size:.72rem;color:var(--muted);transform:translateX(-50%)}
+@media (min-width:761px){.tl-one{display:none}}
+@media (max-width:760px){.gantt{display:none}}
