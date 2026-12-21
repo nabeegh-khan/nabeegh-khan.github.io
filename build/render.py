@@ -68,7 +68,7 @@ def loop_video(src, poster, alt, root="", eager=False):
     it on its poster frame under reduced motion."""
     # Only the first loop on a page autoplays from the markup; the rest start the moment they scroll into view
     # (site.js), so the page does not download every clip before it is useful.
-    start = 'autoplay preload="auto"' if eager else 'preload="none"'
+    start = 'autoplay preload="auto"' if eager else 'autoplay preload="metadata"'
     return (f'<video src="{root}{src}" poster="{root}{poster}" {start} muted loop playsinline '
             f'disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback" '
             f'data-loop aria-label="{escape(alt)}"></video>')

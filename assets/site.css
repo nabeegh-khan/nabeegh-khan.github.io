@@ -230,3 +230,6 @@ ul.plain li span{color:var(--muted)}
 
 footer{color:var(--muted);font-size:.92rem;padding:28px 0 48px;border-top:1px solid var(--rule);margin-top:40px}
 footer .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+
+.subhead{font-size:1.05rem;font-weight:600;color:var(--ink);margin:28px 0 12px}
+#work .intro+.subhead{margin-top:8px}

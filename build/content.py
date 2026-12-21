@@ -114,7 +114,7 @@ JURIS = dict(
     ],
 )
 JURIS_CARD = dict(slug="jurisengine", short="JurisEngine", title=JURIS["title"],
-                  role="Solo. November 2026. Shortlisted, Vector Institute FastLane MLA Winter 2027",
+                  role="Proof of concept, solo. November 2026. Shortlisted, Vector Institute FastLane MLA Winter 2027",
                   summary=JURIS["one"],
                   metric="Met all four success metrics on the 40-question evaluation set; 100% jurisdiction precision over 27,918 served citations",
                   stack=["FastAPI", "Supabase PostgreSQL", "SQL full-text search", "Vercel"],
@@ -276,7 +276,7 @@ RAG = dict(
     figs_intro="The architecture, redrawn from the README so the text stays readable.",
     figs=[], figs_extra=None,
 )
-RAG_CARD = dict(slug="3gpp-rag", short="3gpp-rag", title=RAG["title"], role="Personal project. 2026",
+RAG_CARD = dict(slug="3gpp-rag", short="3gpp-rag", title=RAG["title"], role="Research prototype, personal project. 2026",
                 summary="Cited answers from 14 3GPP specifications, 4,493 pages.",
                 metric="RAGAS context recall 0.750",
                 stack=["ChromaDB", "FastAPI", "RAGAS"],
@@ -465,7 +465,8 @@ for _c in (CC_CARD, FC_CARD):
                                      "PostgreSQL", "Redis", "GitHub Actions", "Prometheus"],
                    "fitnesscoach": ["Next.js", "TypeScript", "Prisma", "Neon PostgreSQL", "Vercel",
                                     "Groq and Gemini", "Playwright", "GitHub Actions"]}[_c["slug"]]
-WORK_CARDS = [JURIS_CARD, CC_CARD, FC_CARD, RAG_CARD]
+WORK_CARDS = [CC_CARD, FC_CARD]
+PROTO_CARDS = [JURIS_CARD, RAG_CARD]
 EARLIER_CARDS = [ANOM_CARD, SIXG_CARD]
 
 ANOM["card"] = ANOM_CARD

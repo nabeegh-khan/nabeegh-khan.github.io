@@ -4,7 +4,7 @@ from html import escape
 
 from render import project_card, chips, loop_video, action_links, RESUME
 from features import feature_grid
-from content import CAIRO_CARD, WORK_CARDS, EARLIER_CARDS
+from content import CAIRO_CARD, WORK_CARDS, PROTO_CARDS, EARLIER_CARDS
 from timeline import timeline
 
 AVAILABILITY = "Part time from January 2027 &middot; Full time from May 2027"
@@ -30,7 +30,7 @@ HOW = [
                "end-to-end suites in CI on FitnessCoach and ContentCollab."),
     ("Deployed", "ContentCollab on Kubernetes with automatic rollback, FitnessCoach on Vercel and Neon, and cAIro "
                  "deployed live on DigitalOcean, ready for its January 2027 pilot."),
-    ("Measured against people", "AI-M against a psychiatrist-annotated key, with a two-rater audit; cAIro's "
+    ("Measured against people", "AI-M against an answer key, with a two-rater audit; cAIro's "
                                 "LLM judge is set up to be checked against two human co-raters with Gwet's AC1."),
     ("Accepted and presented", "Two ASEE 2027 abstracts accepted (cAIro and engineering education research), and talks at the "
                   "University of Toronto Engineering Research Conference in 2025 and 2026."),
@@ -39,7 +39,7 @@ HOW = [
 # (stage kind, step): the kind colours the box (input, model, check, output)
 AIM_FLOW = [("in", "Interview transcript"), ("model", "LLM extracts evidence per questionnaire item"),
             ("check", "Exact quote checked in code"), ("check", "Abstains on unclear answers"),
-            ("model", "Calibrated confidence"), ("out", "Scored against a psychiatrist's key")]
+            ("model", "Calibrated confidence"), ("out", "Scored against an answer key")]
 AIM_METRICS = ["Recall 0.859, prompt v10, 17 validation sessions", "Precision 0.546",
                "Calibration error 0.24 to 0.05 with temperature scaling (prompt v6)", "22 of 22 entries correct in a two-rater audit of one session",
                "28 test sessions untouched", "Over 300 tests, a required CI check"]
@@ -132,9 +132,11 @@ def home_body():
               '<p class="intro">Three research roles at the University of Toronto.</p>'
               f'<div class="research">{research()}</div></section>'
             + '<section class="block" id="work"><h2>Selected work</h2>'
-              '<p class="intro">Production-ready, with the evidence linked. Each clip is a muted cut of the real '
-              'system; open a case study for the problem, approach, result and my part.</p>'
-              '<div class="work">' + "".join(project_card(c) for c in WORK_CARDS) + "</div></section>"
+              '<p class="intro">Open a case study for the approach, the result and my part.</p>'
+              '<h3 class="subhead">Deployed team systems</h3>'
+              '<div class="work">' + "".join(project_card(c) for c in WORK_CARDS) + "</div>"
+              '<h3 class="subhead">Prototypes</h3>'
+              '<div class="work">' + "".join(project_card(c) for c in PROTO_CARDS) + "</div></section>"
             + '<section class="block band" id="earlier"><h2>Earlier machine learning projects</h2>'
               '<p class="intro">Personal projects, 2026.</p>'
               '<div class="small-grid">' + "".join(project_card(c) for c in EARLIER_CARDS) + "</div></section>"
