@@ -4,6 +4,8 @@ from html import escape
 
 # title, detail, dates (full words, month first)
 WORK = [
+    ("iHPS Digital Pipeline, Victoria College", "Software developer and technical lead, University of Toronto",
+     "January 2027 to June 2027"),
     ("cAIro, Master of Engineering project", "Research Software Engineer, University of Toronto",
      "September 2026 to April 2027"),
     ("AI-M Program", "Research Software Engineer, University of Toronto", "September 2026 to present"),
@@ -32,6 +34,8 @@ ENGINEERING = [
 # One column: current roles first, then newest start first, so every row lines up in time and the engineering years fill the 2019 to 2024 gap.
 # (kind, title, detail, dates, start as YYYY-MM for sorting)
 ENTRIES = [
+    ("Research", "iHPS Digital Pipeline, Victoria College", "Software developer and technical lead: PostgreSQL database, "
+     "ingestion pipeline and LLM tools, University of Toronto", "January 2027 to June 2027", "9999-4"),
     ("Research", "cAIro, Master of Engineering project", "Research Software Engineer, University of Toronto",
      "September 2026 to April 2027", "9999-3"),
     ("Research", "AI-M Program", "Research Software Engineer, University of Toronto", "September 2026 to present",
@@ -63,6 +67,7 @@ ENTRIES = [
 # Desktop: a lane chart (one lane per kind, bars spanning their dates, overlaps stacked). 2025 on is drawn four
 # times wider than 2019 to 2024 so the dense recent work stays readable. Phones get the dated list instead.
 SPANS = {  # title -> (start (y, m), end (y, m)) for the lane chart
+    "iHPS Digital Pipeline, Victoria College": ((2027, 1), (2027, 6)),
     "cAIro, Master of Engineering project": ((2026, 9), (2027, 4)),
     "AI-M Program": ((2026, 9), (2027, 4)),
     "ISTEP|2026-09": ((2026, 9), (2027, 3)),
@@ -80,7 +85,7 @@ SPANS = {  # title -> (start (y, m), end (y, m)) for the lane chart
     "Toronto Metropolitan University": ((2019, 1), (2019, 4)),
 }
 LANES = ["Research", "Project", "Education", "Engineering"]
-LANE_NAMES = {"Research": "Research", "Project": "Projects", "Education": "Education", "Engineering": "Engineering"}
+LANE_NAMES = {"Research": "Roles", "Project": "Projects", "Education": "Education", "Engineering": "Engineering"}
 
 
 def _m(y, mo):
@@ -89,7 +94,7 @@ def _m(y, mo):
     return k if k < 72 else 72 + (k - 72) * 4
 
 
-_TOTAL = _m(2027, 5)
+_TOTAL = _m(2027, 7)
 
 
 def _key(t, start):

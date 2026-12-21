@@ -7,7 +7,8 @@ from features import feature_grid
 from content import CAIRO_CARD, WORK_CARDS, PROTO_CARDS, EARLIER_CARDS
 from timeline import timeline
 
-AVAILABILITY = ("Open to AI engineering, machine learning and research software roles &middot; "
+AVAILABILITY = ("Open to AI and machine learning engineering, full stack, cloud and solutions architecture, "
+                "data engineering and research software roles &middot; "
                 "Part time from January 2027 &middot; Full time from May 2027")
 
 HERO = f"""<section class="hero" aria-label="Introduction">
