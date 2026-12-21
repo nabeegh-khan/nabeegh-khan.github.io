@@ -31,7 +31,7 @@ HOW = [
                "end-to-end suites in CI on FitnessCoach and ContentCollab."),
     ("Deployed", "ContentCollab on Kubernetes with automatic rollback, FitnessCoach on Vercel and Neon, and cAIro "
                  "deployed live on DigitalOcean, ready for its January 2027 pilot."),
-    ("Measured against people", "AI-M against an answer key, with a two-rater audit; cAIro's "
+    ("Measured against people", "AI-M against psychiatrists' evidence annotations, with a two-rater audit; cAIro's "
                                 "LLM judge is set up to be checked against two human co-raters with Gwet's AC1."),
     ("Accepted and presented", "Two ASEE 2027 abstracts accepted (cAIro and engineering education research), and talks at the "
                   "University of Toronto Engineering Research Conference in 2025 and 2026."),
@@ -40,7 +40,7 @@ HOW = [
 # (stage kind, step): the kind colours the box (input, model, check, output)
 AIM_FLOW = [("in", "Interview transcript"), ("model", "LLM extracts evidence per questionnaire item"),
             ("check", "Exact quote checked in code"), ("check", "Abstains on unclear answers"),
-            ("model", "Calibrated confidence"), ("out", "Scored against an answer key")]
+            ("model", "Calibrated confidence"), ("out", "Scored against psychiatrists' annotations")]
 AIM_METRICS = ["Recall 0.859, prompt v10, 17 validation sessions", "Precision 0.546",
                "Calibration error 0.24 to 0.05 with temperature scaling (prompt v6)", "22 of 22 entries correct in a two-rater audit of one session",
                "28 test sessions untouched", "Over 300 tests, a required CI check"]
