@@ -2,6 +2,8 @@
 a project README or report on origin/main, or the Vector Institute pages cited
 on the JurisEngine page. Sources are named next to each project."""
 
+from pathlib import Path
+
 VECTOR_MLA = "https://vectorinstitute.ai/research-talent/students/machine-learning-associates/"
 VECTOR_FASTLANE = "https://vectorinstitute.ai/ai-adoption/startups/fastlane/"
 
@@ -468,3 +470,58 @@ EARLIER_CARDS = [ANOM_CARD, SIXG_CARD]
 
 ANOM["card"] = ANOM_CARD
 SIXG["card"] = SIXG_CARD
+
+# ---------- Polish, December 20, 2026 evening: feature chips, plain-text private evidence, cAIro loops ----------
+# Same sources as the evidence lists above; one short line each.
+CC["features"] = [
+    ("kubernetes", "Kubernetes on DigitalOcean"), ("scale", "Autoscaling 2 to 5 API pods"),
+    ("rollback", "Automatic rollback, shown live"), ("githubactions", "CI/CD with 10 check jobs"),
+    ("tests", "641 API and 655 web tests"), ("postgresql", "PostgreSQL, two instances"),
+    ("failover", "Database failover tested in CI"), ("backup", "Nightly backups to Spaces"),
+    ("prometheus", "Prometheus metrics"), ("grafana", "Grafana dashboards"), ("redis", "Redis"),
+    ("socketdotio", "Live comments over Socket.IO"),
+]
+FC["features"] = [
+    ("vercel", "Vercel, a preview per pull request"), ("neon", "Neon PostgreSQL, a branch per preview"),
+    ("githubactions", "CI on every pull request"), ("tests", "3,987 unit tests"), ("tests", "263 integration tests"),
+    ("browser", "75 Playwright end-to-end tests"), ("prisma", "Prisma migrations on deploy"),
+    ("ai", "Groq with Gemini failover"), ("stripe", "Stripe test billing (teammate)"),
+    ("lock", "Four access tiers (teammate)"),
+]
+CAIRO["features"] = [
+    ("digitalocean", "DigitalOcean droplet, Toronto"), ("docker", "Docker Compose"),
+    ("caddy", "Automatic HTTPS with Caddy"), ("rollback", "Health-checked release, auto rollback"),
+    ("githubactions", "Release only after green CI"), ("tests", "Over 10,000 tests"),
+    ("browser", "151 Playwright browser tests"), ("postgresql", "PostgreSQL"), ("redis", "Redis in the deployed stack"),
+    ("people", "Student, instructor and researcher dashboards"),
+]
+# The cAIro repository is private: evidence is plain text, with no file paths or links.
+CAIRO["evidence"] = [(c, "", "") for c, _l, _u in CAIRO["evidence"]]
+
+CAIRO["title"] = "cAIro: conversational assessment of code understanding"
+CAIRO["one"] = ("A student writes a C or C++ program; the agent then questions them about it, asks a follow-up only "
+                "after a wrong, partial or vague answer, and writes a feedback report. Student, instructor and "
+                "researcher dashboards; deployed live on DigitalOcean and ready for its January 2027 pilot.")
+CAIRO["glance"] = [(k, v.replace("Deployed live for a January 2027 student pilot",
+                                 "Deployed live on DigitalOcean and ready for its January 2027 pilot"))
+                   for k, v in CAIRO["glance"]]
+CAIRO["shots_intro"] = "Real captures of the deployed application, with made-up input."
+
+_CAIRO_LOOPS = [
+    ("cairo_loop_practice", "Practice question with the scratch pad"),
+    ("cairo_loop_followup", "An answer, then the follow-up question it triggers"),
+    ("cairo_loop_report", "The student feedback report"),
+    ("cairo_loop_instructor", "The instructor dashboard"),
+    ("cairo_loop_researcher", "The researcher dashboard"),
+]
+_ASSETS = Path(__file__).resolve().parent.parent / "assets" / "cairo"
+_have = [(n, c) for n, c in _CAIRO_LOOPS if (_ASSETS / f"{n}.mp4").exists()]
+if _have:
+    CAIRO["demo"] = [dict(kind="loop", src=f"assets/cairo/{n}.mp4", poster=f"assets/cairo/{n}_poster.jpg", caption=c)
+                     for n, c in _have]
+    CAIRO["demo_intro"] = "Short muted loops of the deployed system, recorded with made-up input."
+    CAIRO_CARD.update(loop=f"assets/cairo/{_have[0][0]}.mp4", poster=f"assets/cairo/{_have[0][0]}_poster.jpg",
+                      alt=_have[0][1])
+CAIRO_CARD.update(title=CAIRO["title"], summary=CAIRO["one"], acts=[("demo", "Demo", "projects/cairo.html#demo")])
+for _c, _p in ((CC_CARD, CC), (FC_CARD, FC), (CAIRO_CARD, CAIRO)):
+    _c["features"] = _p["features"]

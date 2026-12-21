@@ -1,5 +1,6 @@
 """HTML templates. Each function renders one piece of a page from plain data."""
 from html import escape
+from features import feature_grid
 from icons import icon_links, CODE, PLAY, DOC
 
 RESUME = "assets/Nabeegh_Khan_Resume.pdf"
@@ -44,7 +45,7 @@ def top_bar(root):
     nav = "".join(
         f'<a href="{root}index.html#{anchor}">{label}</a>'
         for anchor, label in (("research", "Research"), ("work", "Work"), ("skills", "Skills"),
-                              ("experience", "Experience"), ("education", "Education"))
+                              ("experience", "Experience"), ("credentials", "Credentials"))
     )
     return (f'<header class="bar"><div class="wrap"><a class="home" href="{root}index.html">Nabeegh Khan</a>'
             f'<nav aria-label="Sections">{nav}</nav>{icon_links()}'
@@ -62,9 +63,14 @@ def chips(items):
     return '<div class="chips">' + "".join(f"<span>{escape(i)}</span>" for i in items) + "</div>"
 
 
-def loop_video(src, poster, alt, root=""):
-    """A muted preview loop. site.js plays it only while it is on screen and never under reduced motion."""
-    return (f'<video src="{root}{src}" poster="{root}{poster}" muted loop playsinline preload="none" '
+def loop_video(src, poster, alt, root="", eager=False):
+    """A muted preview loop with no player controls. It starts on load; site.js pauses it off screen and keeps
+    it on its poster frame under reduced motion."""
+    # Only the first loop on a page autoplays from the markup; the rest start the moment they scroll into view
+    # (site.js), so the page does not download every clip before it is useful.
+    start = 'autoplay preload="auto"' if eager else 'preload="none"'
+    return (f'<video src="{root}{src}" poster="{root}{poster}" {start} muted loop playsinline '
+            f'disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback" '
             f'data-loop aria-label="{escape(alt)}"></video>')
 
 
@@ -92,11 +98,18 @@ def evidence(items, heading="Advanced features and production evidence"):
     return f'<div class="evidence"><h4>{heading}</h4><ul>{rows}</ul></div>'
 
 
+def details(items):
+    """The full evidence list, collapsed under the feature grid on a project page."""
+    if not items:
+        return ""
+    return f'<details class="more-ev"><summary>Details</summary>{evidence(items, "Evidence")}</details>'
+
+
 def project_card(card, root=""):
     href = f'{root}projects/{card["slug"]}.html'
     metric = f'<div class="metric">{card["metric"]}</div>' if card.get("metric") else ""
     label = f'<div class="media-note">{card["media_note"]}</div>' if card.get("media_note") else ""
-    ev = evidence(card.get("evidence", [])[:4], "Production evidence") if card.get("evidence") else ""
+    ev = feature_grid(card.get("features", []), "Production features") if card.get("features") else ""
     return (f'<article class="proj"><div class="media">{card_media(card, root)}{label}</div>'
             f'<div class="text"><h3><a href="{href}">{card["title"]}</a></h3>'
             f'<div class="role">{card["role"]}</div><p>{card["summary"]}</p>{metric}{ev}'
@@ -108,7 +121,9 @@ def figure(item, root):
     """item: dict(src, caption, kind in image|video, light)."""
     src = f'{root}{item["src"]}'
     cls = ' class="light"' if item.get("light") else ""
-    if item.get("kind") == "video":
+    if item.get("kind") == "loop":
+        media = loop_video(item["src"], item["poster"], item["caption"], root)
+    elif item.get("kind") == "video":
         poster = f' poster="{root}{item["poster"]}"' if item.get("poster") else ""
         media = (f'<video src="{src}"{poster} controls muted playsinline preload="metadata" '
                  f'aria-label="{escape(item["caption"])}"></video>')
@@ -158,12 +173,17 @@ def project_page(p):
     glance = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in p["glance"])
     card = p.get("card") or {}
     note = f'<div class="media-note">{card["media_note"]}</div>' if card.get("media_note") else ""
+    # When the demo is the same clip as the card loop, show it once, as a loop in the Demo section.
+    for d in p.get("demo", []):
+        if card.get("loop") and d.get("src") == card["loop"]:
+            d.update(kind="loop", poster=d.get("poster") or card["poster"])
+    dup = any(d.get("src") == card.get("loop") for d in p.get("demo", []))
     preview = (f'<div class="preview">{loop_video(card["loop"], card["poster"], card["alt"], root)}{note}</div>'
-               if card.get("loop") else "")
+               if card.get("loop") and not dup else "")
     body = (f'<p class="crumb"><a href="{root}index.html#{p["section"]}">Back to all work</a></p>'
             f'<div class="phead"><h1>{p["title"]}</h1><p class="one">{p["one"]}</p>'
             f'<div class="role">{p["role"]}</div></div>{links_html}'
             f'{p.get("callout", "")}{preview}<dl class="glance">{glance}</dl>{chips(p["stack"])}'
-            f'{evidence(p.get("evidence", []))}'
+            f'{feature_grid(p.get("features", []))}{details(p.get("evidence", []))}'
             + "".join(media_sections(p, root)))
     return page(f'{p["plain_title"]} | Nabeegh Khan', p["one_plain"], body, root)

@@ -2,7 +2,8 @@
 education and credentials. Every figure comes from the master resume or a repository on origin/main."""
 from html import escape
 
-from render import project_card, chips, flow, loop_video, evidence, action_links, RESUME
+from render import project_card, chips, loop_video, action_links, RESUME
+from features import feature_grid
 from content import CAIRO_CARD, WORK_CARDS, EARLIER_CARDS
 from timeline import timeline
 
@@ -11,13 +12,14 @@ AVAILABILITY = "Part time from January 2027 &middot; Full time from May 2027"
 HERO = f"""<section class="hero" aria-label="Introduction">
 <img class="face" src="assets/site/headshot.jpg" width="200" height="200" alt="Nabeegh Khan">
 <div><h1>Nabeegh Khan</h1>
-<p class="lede">Research software engineer. I am building <a href="projects/cairo.html">cAIro</a>, my Master of
-Engineering project: a conversational agent that questions students about the C and C++ programs they wrote, deployed
-live for a January 2027 pilot. At the AI-M Program I build an LLM pipeline that extracts depression, PTSD and anxiety
+<p class="lede">Research software engineer. I am building <a href="projects/cairo.html">cAIro</a> (conversational
+assessment of code understanding), my Master of Engineering project: an agent that questions students about the C and
+C++ programs they wrote, with student, instructor and researcher dashboards, deployed live on DigitalOcean and ready
+for its January 2027 pilot. At the AI-M Program, I build an LLM pipeline that extracts depression, PTSD and anxiety
 evidence from clinical interviews, with every quote checked in code. Shortlisted for the Vector Institute FastLane
 program, I built <a href="projects/jurisengine.html">JurisEngine</a> in five days.</p>
 <p class="meta">Master of Engineering, Electrical and Computer Engineering, University of Toronto, expected April 2027.
-Nearly six years of professional engineering before that. Cambridge, Ontario.</p>
+Nearly six years of professional engineering experience. Cambridge, Ontario.</p>
 <p class="avail">{AVAILABILITY}</p>
 <div class="links"><a class="btn primary" href="mailto:nabeegh.as.khan@gmail.com">Email me</a>
 <a class="btn" href="{RESUME}">Resume</a></div></div></section>"""
@@ -27,16 +29,17 @@ HOW = [
     ("Tested", "Over 10,000 tests on cAIro, over 300 as a required CI check on AI-M, and unit, integration and "
                "end-to-end suites in CI on FitnessCoach and ContentCollab."),
     ("Deployed", "ContentCollab on Kubernetes with automatic rollback, FitnessCoach on Vercel and Neon, and cAIro "
-                 "live for its January 2027 pilot."),
+                 "deployed live on DigitalOcean, ready for its January 2027 pilot."),
     ("Measured against people", "AI-M against a psychiatrist-annotated key, with a two-rater audit; cAIro's "
                                 "LLM judge is set up to be checked against two human co-raters with Gwet's AC1."),
     ("Accepted and presented", "Two ASEE 2027 abstracts accepted (cAIro and engineering education research), and talks at the "
                   "University of Toronto Engineering Research Conference in 2025 and 2026."),
 ]
 
-AIM_FLOW = [("Pipeline", ["Interview transcript", "LLM extracts evidence per questionnaire item",
-                          "Exact quote checked in code", "Abstains on unclear answers", "Calibrated confidence",
-                          "Scored against a psychiatrist's key"])]
+# (stage kind, step): the kind colours the box (input, model, check, output)
+AIM_FLOW = [("in", "Interview transcript"), ("model", "LLM extracts evidence per questionnaire item"),
+            ("check", "Exact quote checked in code"), ("check", "Abstains on unclear answers"),
+            ("model", "Calibrated confidence"), ("out", "Scored against a psychiatrist's key")]
 AIM_METRICS = ["Recall 0.859, prompt v10, 17 validation sessions", "Precision 0.546",
                "Calibration error 0.24 to 0.05 with temperature scaling (prompt v6)", "22 of 22 entries correct in a two-rater audit of one session",
                "28 test sessions untouched", "Over 300 tests, a required CI check"]
@@ -57,19 +60,15 @@ SKILLS = [  # grouped from the master resume's skills rows only
                   "Held-out splits and ablations", "Error analysis", "Claude Code, test-first"]),
 ]
 
-EDUCATION = [
-    ("Master of Engineering, Electrical and Computer Engineering, University of Toronto",
-     "GPA 3.94/4.0. Expected April 2027"),
-    ("Master of Engineering Management, University of Ottawa", "CGPA 9.4/10. December 2024"),
-    ("Bachelor of Engineering, Electrical Engineering, Toronto Metropolitan University", "April 2019"),
-]
+# Machine learning first, then research ethics, Stanford, and the professional licences last (his order, Dec 20).
 CREDENTIALS = [
+    "Machine Learning Summer School 2026, Cohere Labs Open Science Community.",
+    "Supervised Machine Learning, and Python for Machine Learning, WatSPEED, University of Waterloo.",
+    "TCPS 2: CORE 2022, Course on Research Ethics, Panel on Research Ethics, Government of Canada. May 2026.",
     "EE284A Introduction to IoT, Stanford (graduate, Spring 2024), A+. One of 10 admitted globally to "
     "Dr. Fouad Tobagi's class.",
     "Professional Engineer (P.Eng), Professional Engineers Ontario.",
     "Project Management Professional (PMP), Project Management Institute.",
-    "Machine Learning Summer School 2026, Cohere Labs Open Science Community.",
-    "Supervised Machine Learning, and Python for Machine Learning, WatSPEED, University of Waterloo.",
 ]
 
 
@@ -88,8 +87,8 @@ def research():
         "Research Software Engineer", '<a href="projects/cairo.html">cAIro</a>, Master of Engineering project',
         "University of Toronto, with Dr. Salma Emara", "September 2026 to April 2027",
         f'<p>{CAIRO_CARD["summary"]}</p><div class="metric">{CAIRO_CARD["metric"]}</div>',
-        media=f'<div class="rmedia">{loop_video(CAIRO_CARD["loop"], CAIRO_CARD["poster"], CAIRO_CARD["alt"])}</div>',
-        extra=evidence(CAIRO_CARD["evidence"][:4], "Production evidence")
+        media=f'<div class="rmedia">{loop_video(CAIRO_CARD["loop"], CAIRO_CARD["poster"], CAIRO_CARD["alt"], eager=True)}</div>',
+        extra=feature_grid(CAIRO_CARD["features"], "Production features")
         + chips(["Python", "FastAPI", "Celery and Redis", "PostgreSQL", "React", "Playwright", "Docker"])
         + action_links(CAIRO_CARD["acts"] + [("doc", "Case study", "projects/cairo.html")]))
     aim = research_card(
@@ -98,7 +97,7 @@ def research():
         "September 2026 to present",
         "<p>Built with one other researcher under Dr. Bazen Teferra, toward publication. Clinical data, so the "
         "repository is private and the picture is the pipeline, not the data.</p>",
-        media=f'<div class="rmedia diagram">{flow(AIM_FLOW)}</div>',
+        media=f'<div class="rmedia diagram">{aim_flow()}</div>',
         extra=f'<ul class="mchips">{"".join(f"<li>{escape(m)}</li>" for m in AIM_METRICS)}</ul>'
         + chips(["Python", "LLM APIs", "Pydantic", "Calibration", "pytest", "GitHub Actions"]))
     istep = research_card(
@@ -117,25 +116,28 @@ def skills():
     return f'<div class="skills">{groups}</div>'
 
 
-def education():
-    edu = "".join(f"<li><b>{escape(t)}</b> <span>{escape(d)}</span></li>" for t, d in EDUCATION)
+def aim_flow():
+    steps = "".join(f'<li class="st-{k}">{escape(t)}</li>' for k, t in AIM_FLOW)
+    return f'<ol class="vflow" aria-label="AI-M pipeline, top to bottom">{steps}</ol>'
+
+
+def credentials():
     cred = "".join(f"<li>{escape(c)}</li>" for c in CREDENTIALS)
-    return (f'<div class="two"><div><h2 id="education">Education</h2><ul class="plain">{edu}</ul></div>'
-            f'<div><h2 id="credentials">Credentials</h2><ul class="plain">{cred}</ul></div></div>')
+    return f'<h2>Credentials</h2><ul class="plain creds">{cred}</ul>'
 
 
 def home_body():
     return (HERO + how_strip()
-            + '<section class="block" id="research"><h2>Current research</h2>'
+            + '<section class="block band" id="research"><h2>Current research</h2>'
               '<p class="intro">Three research roles at the University of Toronto.</p>'
               f'<div class="research">{research()}</div></section>'
             + '<section class="block" id="work"><h2>Selected work</h2>'
               '<p class="intro">Production-ready, with the evidence linked. Each clip is a muted cut of the real '
               'system; open a case study for the problem, approach, result and my part.</p>'
               '<div class="work">' + "".join(project_card(c) for c in WORK_CARDS) + "</div></section>"
-            + '<section class="block" id="earlier"><h2>Earlier machine learning projects</h2>'
+            + '<section class="block band" id="earlier"><h2>Earlier machine learning projects</h2>'
               '<p class="intro">Personal projects, 2026.</p>'
               '<div class="small-grid">' + "".join(project_card(c) for c in EARLIER_CARDS) + "</div></section>"
             + f'<section class="block" id="skills"><h2>Skills and technologies</h2>{skills()}</section>'
-            + f'<section class="block" id="experience"><h2>Experience</h2>{timeline()}</section>'
-            + f'<section class="block">{education()}</section>')
+            + f'<section class="block band" id="experience"><h2>Experience</h2>{timeline()}</section>'
+            + f'<section class="block" id="credentials">{credentials()}</section>')
