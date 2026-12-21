@@ -73,7 +73,7 @@ SPANS = {  # title -> (start (y, m), end (y, m)) for the lane chart
     "Stanford University": ((2024, 4), (2024, 6)),
     "University of Ottawa": ((2023, 5), (2024, 12)),
     "NPX (Nuclear Promise X)": ((2022, 3), (2024, 4)),
-    "Tetra Tech": ((2020, 3), (2022, 3)),
+    "Tetra Tech": ((2020, 3), (2022, 2)),
     "Toronto Metropolitan University": ((2019, 1), (2019, 4)),
 }
 LANES = ["Research", "Project", "Education", "Engineering"]
@@ -98,10 +98,11 @@ def gantt():
     for lane in LANES:
         rows = []  # list of end positions per sub-row
         bars = ""
+        items = []
         for k, t, x, d, start in ENTRIES:
-            if k != lane:
-                continue
-            (sy, sm), (ey, em) = SPANS[_key(t, {"9999-1": "2026-09"}.get(start, start))]
+            if k == lane:
+                items.append((SPANS[_key(t, {"9999-1": "2026-09"}.get(start, start))], t, x, d))
+        for ((sy, sm), (ey, em)), t, x, d in sorted(items, key=lambda e: (e[0][0], e[1] != "cAIro, Master of Engineering project")):
             a, b = _m(sy, sm), _m(ey, em) + (4 if ey >= 2025 else 1)
             r = next((i for i, end in enumerate(rows) if end <= a), None)
             if r is None:
