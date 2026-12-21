@@ -18,23 +18,23 @@
     });
   }
 
-  // Preview loops autoplay with no controls. Off screen they pause; under reduced motion they stay on their
-  // poster frame, and a click or tap plays or pauses one on purpose.
+  // Preview loops autoplay, muted, with no controls, for every visitor (his call, 20 Dec 2026: a still poster
+  // read as a broken page, including on Windows with animations turned off). Off screen they pause; a click or
+  // tap pauses or resumes one, and a clip paused that way stays paused.
   var loops = document.querySelectorAll('video[data-loop]');
-  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   loops.forEach(function (v) {
     v.removeAttribute('controls');
-    v.addEventListener('click', function () { if (v.paused) { v.play(); } else { v.pause(); } });
+    v.muted = true;
+    var p0 = v.play(); if (p0 && p0.catch) p0.catch(function () {});
+    v.addEventListener('click', function () {
+      if (v.paused) { v.dataset.held = ''; v.play(); } else { v.dataset.held = '1'; v.pause(); }
+    });
   });
-  if (still) {
-    loops.forEach(function (v) { v.autoplay = false; v.pause(); v.preload = 'metadata'; });
-    return;
-  }
   if (!('IntersectionObserver' in window)) return;
   var seen = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       var v = e.target;
-      if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { v.pause(); }
+      if (e.isIntersecting) { if (v.dataset.held === '1') return; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { v.pause(); }
     });
   }, { threshold: 0.2 });
   loops.forEach(function (v) { seen.observe(v); });
