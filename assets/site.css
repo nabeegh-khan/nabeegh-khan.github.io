@@ -233,3 +233,6 @@ footer .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 
 .subhead{font-size:1.05rem;font-weight:600;color:var(--ink);margin:28px 0 12px}
 #work .intro+.subhead{margin-top:8px}
+
+.tl-one{max-width:var(--measure,760px)}
+.kind{font-style:normal;font-weight:500;font-size:.75rem;color:var(--muted);border:1px solid var(--rule);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}

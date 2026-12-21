@@ -29,14 +29,37 @@ ENGINEERING = [
 ]
 
 
-def _side(name, entries):
-    items = "".join(f'<li><time>{escape(d)}</time><b>{escape(t)}</b><span>{escape(x)}</span></li>'
-                    for t, x, d in entries)
-    return f'<div class="tl-side"><h3>{name}</h3><ol>{items}</ol></div>'
+# One column: current roles first, then newest start first, so every row lines up in time and the engineering years fill the 2019 to 2024 gap.
+# (kind, title, detail, dates, start as YYYY-MM for sorting)
+ENTRIES = [
+    ("Research", "cAIro, Master of Engineering project", "Research Software Engineer, University of Toronto",
+     "September 2026 to April 2027", "9999-3"),
+    ("Research", "AI-M Program", "Research Software Engineer, University of Toronto", "September 2026 to present",
+     "9999-2"),
+    ("Research", "ISTEP", "Research Assistant, engineering education research", "September 2026 to March 2027",
+     "9999-1"),
+    ("Project", "JurisEngine", "Proof of concept, solo. Vector Institute FastLane shortlist", "November 2026",
+     "2026-11"),
+    ("Project", "ContentCollab", "Team project: Kubernetes on DigitalOcean", "October 2026 to December 2026",
+     "2026-10b"),
+    ("Project", "FitnessCoach", "Team project: Next.js on Vercel", "October 2026 to December 2026", "2026-10a"),
+    ("Research", "ISTEP", "Research Assistant, engineering education research", "May 2026 to August 2026",
+     "2026-05"),
+    ("Research", "ISTEP", "Research Assistant, engineering education research", "May 2025 to August 2025",
+     "2025-05"),
+    ("Education", "University of Toronto", EDUCATION[0][1], EDUCATION[0][2], "2025-01"),
+    ("Education", "Stanford University", EDUCATION[1][1], EDUCATION[1][2], "2024-04"),
+    ("Education", "University of Ottawa", EDUCATION[2][1], EDUCATION[2][2], "2023-05"),
+    ("Engineering", "NPX (Nuclear Promise X)", "Design Engineer, Electrical and Instrumentation and Control",
+     "March 2022 to April 2024", "2022-03"),
+    ("Engineering", "Tetra Tech", "Project Engineering Lead, Electrical and Instrumentation and Control",
+     "March 2020 to March 2022", "2020-03"),
+    ("Education", "Toronto Metropolitan University", EDUCATION[3][1], EDUCATION[3][2], "2014-09"),
+]
 
 
 def timeline():
-    eng = "".join(f'<li><time>{w}</time><span>{escape(t)}</span></li>' for w, t in ENGINEERING)
-    return (f'<div class="tl2">{_side("Research and projects", WORK)}{_side("Education", EDUCATION)}</div>'
-            f'<h3 class="eng-head">Earlier professional engineering</h3>'
-            f'<ul class="eng">{eng}</ul>')
+    rows = sorted(ENTRIES, key=lambda e: e[4], reverse=True)
+    items = "".join(f'<li><time>{escape(d)}</time><b>{escape(t)} <em class="kind">{escape(k)}</em></b>'
+                    f'<span>{escape(x)}</span></li>' for k, t, x, d, _ in rows)
+    return f'<div class="tl-side tl-one"><ol>{items}</ol></div>'
