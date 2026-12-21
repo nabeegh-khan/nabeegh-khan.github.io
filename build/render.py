@@ -2,6 +2,9 @@
 from html import escape
 from features import feature_grid
 from icons import icon_links, CODE, PLAY, DOC
+import hashlib as _h, pathlib as _p
+_A = _p.Path(__file__).resolve().parent.parent / 'assets'
+ASSET_V = _h.sha1((_A / 'site.js').read_bytes() + (_A / 'site.css').read_bytes()).hexdigest()[:8]  # cache-bust: browsers kept the old site.js
 
 RESUME = "assets/Nabeegh_Khan_Resume.pdf"
 
@@ -28,7 +31,7 @@ def page(title, description, body, root=""):
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(description)}">
 {THEME_BOOT}
-<link rel="stylesheet" href="{root}assets/site.css">
+<link rel="stylesheet" href="{root}assets/site.css?v={ASSET_V}">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 {top_bar(root)}
@@ -36,7 +39,7 @@ def page(title, description, body, root=""):
 {body}
 </main>
 {footer(root)}
-<script src="{root}assets/site.js" defer></script>
+<script src="{root}assets/site.js?v={ASSET_V}" defer></script>
 </body></html>
 """
 
