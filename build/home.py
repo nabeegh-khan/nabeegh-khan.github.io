@@ -7,10 +7,11 @@ from features import feature_grid
 from content import CAIRO_CARD, WORK_CARDS, PROTO_CARDS, EARLIER_CARDS
 from timeline import timeline
 
-AVAILABILITY = "Part time from January 2027 &middot; Full time from May 2027"
+AVAILABILITY = ("Open to AI engineering, machine learning and research software roles &middot; "
+                "Part time from January 2027 &middot; Full time from May 2027")
 
 HERO = f"""<section class="hero" aria-label="Introduction">
-<img class="face" src="assets/site/headshot.jpg" width="200" height="200" alt="Nabeegh Khan">
+<img class="face" src="assets/site/headshot.jpg" width="260" height="260" alt="Nabeegh Khan">
 <div><h1>Nabeegh Khan</h1>
 <p class="lede">Research software engineer. I am building <a href="projects/cairo.html">cAIro</a> (conversational
 assessment of code understanding), my Master of Engineering project: an agent that questions students about the C and
