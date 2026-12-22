@@ -107,3 +107,28 @@ SIXG_ARCH = pipeline(
 def fig(svg, caption):
     return (f'<figure class="dfig"><p class="dg-hint">Scroll sideways to see the whole diagram.</p>{svg}'
             f'<figcaption>{caption}</figcaption></figure>')
+
+
+def paired_bars(label, rows, names, xmax=50):
+    """Compact horizontal bars for a card. rows: (name, first %, second %); names: legend for the two groups."""
+    w, left, row_h, scale = 360, 8, 58, 290 / xmax
+    out = ""
+    for i, (name, a, b) in enumerate(rows):
+        y = 16 + i * row_h
+        out += f'<text x="{left}" y="{y}" class="dg-t" style="text-anchor:start">{escape(name)}</text>'
+        for j, (v, kind) in enumerate(((a, "out"), (b, "in"))):
+            yy = y + 7 + j * 15
+            out += (f'<rect x="{left}" y="{yy}" width="{v * scale:.0f}" height="12" rx="3" class="dg-bar-{kind}"/>'
+                    f'<text x="{left + v * scale + 6:.0f}" y="{yy + 10}" class="dg-s" '
+                    f'style="text-anchor:start">{v}%</text>')
+    legend = "".join(f'<span><i class="dg-bar-{k}"></i>{escape(n)}</span>' for n, k in zip(names, ("out", "in")))
+    return (f'<div class="pairchart"><svg viewBox="0 0 {w} {len(rows) * row_h}" role="img" '
+            f'aria-label="{escape(label)}">{out}</svg><p class="dglegend">{legend}</p></div>')
+
+
+# Figure 1 of the public ISTEP research brief (Liu, Khan and Evans, September 2026, CC BY-NC 4.0), redrawn.
+ISTEP_ACTIVITIES = paired_bars(
+    "Activities joined in first year, First-Year Exit Survey 2024 to 2026. Design teams: 30% of students who entered "
+    "undeclared, 47% of direct-entry students. Discipline clubs: 11% and 14%. No activity: 28% and 29%.",
+    [("Design teams", 30, 47), ("Discipline clubs", 11, 14), ("No activity at all", 28, 29)],
+    ("Entered undeclared (n = 80)", "Entered a discipline directly (n = 622)"))

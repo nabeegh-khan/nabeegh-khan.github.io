@@ -6,6 +6,7 @@ from render import project_card, chips, loop_video, action_links, RESUME
 from features import feature_grid
 from content import CAIRO_CARD, WORK_CARDS, PROTO_CARDS, EARLIER_CARDS
 from timeline import timeline
+from diagrams import ISTEP_ACTIVITIES
 
 AVAILABILITY = "Open to AI, software, cloud and data engineering roles &middot; Full time from May 2027"
 
@@ -44,6 +45,7 @@ AIM_FLOW = [("in", "Interview transcript"), ("model", "LLM extracts evidence per
 AIM_METRICS = ["Recall 0.859, prompt v10, 17 validation sessions", "Precision 0.546",
                "Calibration error 0.24 to 0.05 with temperature scaling (prompt v6)", "22 of 22 entries correct in a two-rater audit of one session",
                "28 test sessions untouched", "Over 300 tests, a required CI check"]
+BRIEF = "https://hdl.handle.net/1807/154569"  # public research brief on TSpace, CC BY-NC 4.0
 ISTEP_METRICS = ["ASEE 2027 research paper, abstract accepted", "142 comments coded, screened from 16,555 responses",
                  "723 student records linked across three surveys", "124 students surveyed: 82% had adopted ChatGPT",
                  "Presented solo at UTERC 2025 and 2026"]
@@ -106,7 +108,11 @@ def research():
         "ISTEP, University of Toronto, with Dr. Qin Liu",
         "May to August 2025, May to August 2026, and September 2026 to March 2027",
         "<p>Survey analysis comparing undeclared and direct-entry engineering students with Fisher's exact, "
-        "Mann-Whitney U and equivalence tests.</p>",
+        "Mann-Whitney U and equivalence tests.</p>"
+        f'<p class="figsrc">Chart: first-year activities, 2024 to 2026 surveys. Only the design-team gap was '
+        f'statistically significant (p = .004). Redrawn from our <a href="{BRIEF}">public research brief</a> '
+        '(Liu, Khan and Evans, September 2026, CC BY-NC 4.0).</p>',
+        media=f'<div class="rmedia diagram">{ISTEP_ACTIVITIES}</div>',
         extra=f'<ul class="mchips">{"".join(f"<li>{escape(m)}</li>" for m in ISTEP_METRICS)}</ul>'
         + chips(["Python", "pandas", "SciPy", "Equivalence testing", "Qualitative coding"]))
     return cairo + aim + istep
