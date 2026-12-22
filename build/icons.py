@@ -39,3 +39,9 @@ CONTACTS = [  # (label, url, icon)
 def icon_links(cls="icons"):
     return (f'<div class="{cls}">' + "".join(
         f'<a href="{u}" aria-label="{label}" title="{label}">{svg}</a>' for label, u, svg in CONTACTS) + "</div>")
+
+COPY = ('<svg class="i-copy" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/>'
+        '<path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>')
+TICK = ('<svg class="i-tick" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>')

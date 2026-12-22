@@ -7,8 +7,12 @@ from features import feature_grid
 from content import CAIRO_CARD, WORK_CARDS, PROTO_CARDS, EARLIER_CARDS
 from timeline import timeline
 from diagrams import ISTEP_ACTIVITIES
+from icons import COPY, TICK
 
 AVAILABILITY = "Open to AI, software, cloud and data engineering roles &middot; Full time from May 2027"
+
+COPY_BTN = ('<button type="button" class="btn copy" id="copy-email" data-copy="nabeegh.as.khan@gmail.com" '
+            f'aria-label="Copy email address" title="Copy email address">{COPY}{TICK}</button>')
 
 HERO = f"""<section class="hero" aria-label="Introduction">
 <img class="face" src="assets/site/headshot.jpg" width="260" height="260" alt="Nabeegh Khan">
@@ -23,7 +27,7 @@ a legal research prototype, in five days.</p>
 Nearly six years of professional engineering experience.</p>
 <p class="meta loc"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Cambridge, Ontario</p>
 <p class="avail">{AVAILABILITY}</p>
-<div class="links"><a class="btn primary" href="mailto:nabeegh.as.khan@gmail.com" title="nabeegh.as.khan@gmail.com">Email me</a><button type="button" class="btn" title="Copy nabeegh.as.khan@gmail.com" onclick="navigator.clipboard.writeText('nabeegh.as.khan@gmail.com').then(()=>{{this.textContent='Copied';setTimeout(()=>this.textContent='Copy email',1500)}})">Copy email</button>
+<div class="links"><span class="mail"><a class="btn primary" href="mailto:nabeegh.as.khan@gmail.com" title="nabeegh.as.khan@gmail.com">Email me</a>{COPY_BTN}</span>
 <a class="btn" href="{RESUME}">Resume</a></div></div></section>"""
 
 # (what, how it shows) for the "How I build" strip

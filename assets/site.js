@@ -18,6 +18,16 @@
     });
   }
 
+  var copy = document.getElementById('copy-email');
+  if (copy) {
+    copy.addEventListener('click', function () {
+      navigator.clipboard.writeText(copy.dataset.copy).then(function () {
+        copy.classList.add('done');
+        setTimeout(function () { copy.classList.remove('done'); }, 1500);
+      });
+    });
+  }
+
   // Preview loops autoplay, muted, with no controls, for every visitor (his call, 20 Dec 2026: a still poster
   // read as a broken page, including on Windows with animations turned off). Off screen they pause; a click or
   // tap pauses or resumes one, and a clip paused that way stays paused.
