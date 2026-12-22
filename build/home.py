@@ -154,11 +154,14 @@ def aim_flow():
     return f'<ol class="vflow" aria-label="AI-M pipeline, top to bottom">{steps}</ol>'
 
 
-# Checked against his Race Roster finisher certificates, 21 Dec 2026. The TTC Challenge was virtual and ranked by who
+# Checked against his finisher certificates (_portfolio_assets/race_certificates), 21 Dec 2026. The TTC Challenge was virtual and ranked by who
 # finished the distance first, so it is worded as "first to finish", never as a race win.
 TTC = "https://results.raceroster.com/v3/events/bfjfrt6qny35nws3/race/152204/participant/cmd4twrvkbdemcsu"
-OUTSIDE = ('<h2 class="outside-h">Outside work</h2><p class="outside">Distance running and dragon boat racing. Second of '
-           '206 in the 2022 Muskoka Marathon 10K (41:00), a 1:27:45 half marathon in Hamilton, and '
+IRON = "https://dragonboat.skule.ca/home/index.php/about-us/hall-of-fame/"
+OUTSIDE = ('<h2 class="outside-h">Outside work</h2><p class="outside">Dragon boat racing with the University of Toronto '
+           f'Iron Dragons, <a href="{IRON}">2025 Rookie of the Year</a>, and distance running: second of '
+           '206 in the 2022 Muskoka Marathon 10K (41:00), a 3:12:39 marathon in Toronto, a 1:27:45 half marathon in '
+           'Hamilton, and '
            f'<a href="{TTC}">first of 308 to finish</a> Line 1 of the virtual 2023 TTC Challenge.</p>')
 
 

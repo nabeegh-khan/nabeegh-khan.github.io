@@ -6,7 +6,7 @@ from html import escape
 # title, organisation, supervisor, dates, (start y, m), (end y, m), ongoing
 CURRENT = [
     ("Software developer and technical lead",
-     "iHPS Digital Pipeline, Victoria College, University of Toronto",
+     "Integrated History and Philosophy of Science (iHPS), Victoria College, University of Toronto",
      "PostgreSQL database, ingestion pipeline and LLM tools", "Dr. Hakob Barseghyan",
      "January 2027 to June 2027", (2027, 1), (2027, 6), False),
     ("Research Software Engineer", "AI-M Program, University of Toronto",
