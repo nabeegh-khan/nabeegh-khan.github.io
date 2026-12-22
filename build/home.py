@@ -54,16 +54,18 @@ ISTEP_METRICS = ["ASEE 2027 research paper, abstract accepted", "142 comments co
                  "723 student records linked across three surveys", "124 students surveyed: 82% had adopted ChatGPT",
                  "Presented solo at UTERC 2025 and 2026"]
 
-SKILLS = [  # grouped from the master resume's skills rows only
-    ("Languages", ["Python", "TypeScript", "JavaScript", "SQL"]),
+# From the master resume's skills rows, plus languages and tools used in his own project and course code
+# (checked in the assignment folders, 22 Dec 2026). Listed from evidence, not from which projects are on the site.
+SKILLS = [
+    ("Languages", ["Python", "TypeScript", "JavaScript", "PHP", "SQL"]),
     ("ML and LLMs", ["PyTorch", "Hugging Face Transformers", "PEFT and LoRA", "scikit-learn", "spaCy", "pandas",
                      "NumPy", "SciPy", "ONNX and INT8", "OpenAI and OpenRouter APIs", "Structured outputs",
                      "RAG", "ChromaDB", "RAGAS", "LLM-as-judge", "Temperature scaling", "Gwet's AC1"]),
-    ("Data and MLOps", ["FastAPI", "Pydantic", "Celery and Redis", "Docker", "MLflow", "Weights & Biases",
+    ("Data and MLOps", ["FastAPI", "Pydantic", "Celery", "Redis", "Docker", "Docker Compose", "MLflow", "Weights & Biases",
                         "DuckDB", "dbt", "Spark SQL"]),
-    ("Web and Cloud", ["Node.js", "Express", "Next.js", "React", "shadcn/ui", "PostgreSQL", "Supabase", "Prisma",
+    ("Web and Cloud", ["Node.js", "Express", "Next.js", "React", "Tailwind CSS", "shadcn/ui", "PostgreSQL", "SQLite", "Supabase", "Prisma",
                        "Vercel", "Kubernetes", "Prometheus and Grafana", "Ubuntu Linux"]),
-    ("Practice", ["GitHub Actions CI", "pytest", "Code review", "Runbooks and decision records",
+    ("Practice", ["GitHub Actions CI", "pytest", "Jest", "Playwright", "Code review", "Runbooks and decision records",
                   "Held-out splits and ablations", "Error analysis", "Claude Code, test-first"]),
 ]
 
@@ -122,34 +124,8 @@ def research():
     return cairo + aim + istep
 
 
-# Where each skill shows up on this site: the stacks listed on the project pages and research cards.
-USED_IN = {
-    "cAIro": ["Python", "FastAPI", "Celery and Redis", "PostgreSQL", "React", "Playwright", "Docker", "LLM-as-judge"],
-    "AI-M": ["Python", "Pydantic", "pytest", "GitHub Actions CI", "Temperature scaling", "OpenAI and OpenRouter APIs"],
-    "ISTEP": ["Python", "pandas", "SciPy"],
-    "JurisEngine": ["Python", "FastAPI", "PostgreSQL", "Supabase", "Vercel"],
-    "ContentCollab": ["Kubernetes", "PostgreSQL", "Prometheus and Grafana", "GitHub Actions CI"],
-    "FitnessCoach": ["Next.js", "React", "TypeScript", "Prisma", "PostgreSQL", "Vercel"],
-    "3GPP RAG": ["Python", "ChromaDB", "RAGAS", "RAG", "FastAPI"],
-    "Anomaly detection": ["PyTorch", "MLflow", "FastAPI", "Docker", "Spark SQL"],
-    "6G beam prediction": ["PyTorch", "PEFT and LoRA", "Hugging Face Transformers", "ONNX and INT8", "Weights & Biases"],
-}
-
-
-def skill_chips(items):
-    out = []
-    for i in items:
-        where = [p for p, used in USED_IN.items() if i in used]
-        if where:
-            tip = "Used in " + ", ".join(where)
-            out.append(f'<span class="used" tabindex="0" data-used="{escape(tip)}" title="{escape(tip)}">{escape(i)}</span>')
-        else:
-            out.append(f"<span>{escape(i)}</span>")
-    return '<div class="chips">' + "".join(out) + "</div>"
-
-
 def skills():
-    groups = "".join(f'<div class="sgroup"><h3>{g}</h3>{skill_chips(items)}</div>' for g, items in SKILLS)
+    groups = "".join(f'<div class="sgroup"><h3>{g}</h3>{chips(items)}</div>' for g, items in SKILLS)
     return f'<div class="skills">{groups}</div>'
 
 
