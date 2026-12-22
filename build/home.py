@@ -172,7 +172,8 @@ def home_body():
               '<p class="intro">The systems and findings behind three of the current roles.</p>'
               f'<div class="research">{research()}</div></section>'
             + '<section class="block" id="work"><h2>Selected work</h2>'
-              '<p class="intro">Open a case study for the approach, the result and my part.</p>'
+              '<p class="intro">Open a case study for the approach, the result and my part. '
+              '<a href="projects/all.html">All projects</a></p>'
               '<h3 class="subhead">Deployed team systems</h3>'
               '<div class="work">' + "".join(project_card(c) for c in WORK_CARDS) + "</div>"
               '<h3 class="subhead">Prototypes</h3>'

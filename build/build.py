@@ -12,6 +12,7 @@ from datetime import date  # noqa: E402
 from render import page, project_page, flow, SITE, HEADSHOT  # noqa: E402
 from content import PROJECT_PAGES, RAG, RAG_FLOW  # noqa: E402
 from home import home_body  # noqa: E402
+from allprojects import all_projects_page  # noqa: E402
 
 ROOT = HERE.parent
 
@@ -54,8 +55,9 @@ def main():
     write(ROOT / "index.html", page(HOME_TITLE, HOME_DESC, home_body(), head_extra=json_ld(PERSON)))
     for p in PROJECT_PAGES:
         write(ROOT / "projects" / f'{p["slug"]}.html', project_page(p))
+    write(ROOT / "projects" / "all.html", all_projects_page())
     write(ROOT / "robots.txt", robots())
-    write(ROOT / "sitemap.xml", sitemap([p["slug"] for p in PROJECT_PAGES], date.today().isoformat()))
+    write(ROOT / "sitemap.xml", sitemap([p["slug"] for p in PROJECT_PAGES] + ["all"], date.today().isoformat()))
 
 
 if __name__ == "__main__":

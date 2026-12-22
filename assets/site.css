@@ -279,3 +279,5 @@ i.dg-bar-in{background:var(--c0)}i.dg-bar-out{background:var(--c2)}
 .pairchart .dglegend{flex-direction:column;align-items:flex-start;gap:2px;margin:8px 0 0;font-size:.84rem}
 .figsrc{font-size:.88rem;color:var(--muted)}
 .outside-h{margin-top:36px}.outside{max-width:72ch;margin:0}
+.repos{list-style:none;padding:0;margin:24px 0}.repos li{padding:14px 0;border-top:1px solid var(--rule)}
+.repos h2{font-size:1.1rem;margin:0 0 4px}.repos p{margin:0;max-width:90ch}.repos span{display:block;color:var(--muted);font-size:.9rem}
