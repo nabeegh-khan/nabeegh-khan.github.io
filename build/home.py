@@ -159,9 +159,10 @@ def aim_flow():
 TTC = "https://results.raceroster.com/v3/events/bfjfrt6qny35nws3/race/152204/participant/cmd4twrvkbdemcsu"
 IRON = "https://dragonboat.skule.ca/home/index.php/about-us/hall-of-fame/"
 OUTSIDE = ('<h2 class="outside-h">Outside work</h2><p class="outside">Dragon boat racing with the University of Toronto '
-           f'Iron Dragons, <a href="{IRON}">2025 Rookie of the Year</a>, and distance running: second of '
-           '206 in the 2022 Muskoka Marathon 10K (41:00), a 3:12:39 marathon in Toronto, a 1:27:45 half marathon in '
-           'Hamilton, and '
+           f'Iron Dragons, <a href="{IRON}">2025 Rookie of the Year</a>, and distance running: '
+           '<a href="assets/races/muskoka-10k-2022.png">second of 206</a> in the 2022 Muskoka Marathon 10K (41:00), a '
+           '<a href="assets/races/toronto-marathon-2022.png">3:12:39 marathon</a> in Toronto, a '
+           '<a href="assets/races/hamilton-half-2022.png">1:27:45 half marathon</a> in Hamilton, and '
            f'<a href="{TTC}">first of 308 to finish</a> Line 1 of the virtual 2023 TTC Challenge.</p>')
 
 
