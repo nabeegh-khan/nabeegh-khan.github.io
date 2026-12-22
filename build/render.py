@@ -130,9 +130,8 @@ def details(items):
 def project_card(card, root=""):
     href = f'{root}projects/{card["slug"]}.html'
     metric = f'<div class="metric">{card["metric"]}</div>' if card.get("metric") else ""
-    label = f'<div class="media-note">{card["media_note"]}</div>' if card.get("media_note") else ""
     ev = feature_grid(card.get("features", []), "Production features") if card.get("features") else ""
-    return (f'<article class="proj"><div class="media">{card_media(card, root)}{label}</div>'
+    return (f'<article class="proj"><div class="media">{card_media(card, root)}</div>'
             f'<div class="text"><h3><a href="{href}">{card["title"]}</a></h3>'
             f'<div class="role">{card["role"]}</div><p>{card["summary"]}</p>{metric}{ev}'
             f'{chips(card["stack"])}'
@@ -194,13 +193,12 @@ def project_page(p):
                                for t, u in p.get("links", [])])
     glance = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in p["glance"])
     card = p.get("card") or {}
-    note = f'<div class="media-note">{card["media_note"]}</div>' if card.get("media_note") else ""
     # When the demo is the same clip as the card loop, show it once, as a loop in the Demo section.
     for d in p.get("demo", []):
         if card.get("loop") and d.get("src") == card["loop"]:
             d.update(kind="loop", poster=d.get("poster") or card["poster"])
     dup = any(d.get("src") == card.get("loop") for d in p.get("demo", []))
-    preview = (f'<div class="preview">{loop_video(card["loop"], card["poster"], card["alt"], root)}{note}</div>'
+    preview = (f'<div class="preview">{loop_video(card["loop"], card["poster"], card["alt"], root)}</div>'
                if card.get("loop") and not dup else "")
     body = (f'<p class="crumb"><a href="{root}index.html#{p["section"]}">Back to all work</a></p>'
             f'<div class="phead"><h1>{p["title"]}</h1><p class="one">{p["one"]}</p>'

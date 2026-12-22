@@ -23,7 +23,7 @@ img,video{max-width:100%}
 .wrap{max-width:1260px;margin:0 auto;padding:0 28px}
 [id]{scroll-margin-top:74px}
 p,li,figcaption,dd{text-wrap:pretty}
-h1,h2,h3,.intro,.role,.media-note{text-wrap:balance}
+h1,h2,h3,.intro,.role{text-wrap:balance}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--surface);padding:8px 12px}
 
 /* Top bar */
@@ -165,7 +165,6 @@ figcaption{color:var(--muted);font-size:.92rem;margin-top:6px;max-width:100ch;te
 /* Cards: text, evidence and actions */
 .proj .text p{margin:0}
 .media{position:relative}
-.media-note{position:absolute;left:10px;bottom:10px;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.65);color:#fff;font-size:.8rem}
 .preview{position:relative;margin:18px 0 0;border-radius:12px;overflow:hidden;background:var(--media-bg);border:1px solid var(--rule)}
 .preview video{display:block;width:100%;max-height:60vh;object-fit:contain}
 .evidence{border-top:1px solid var(--rule);padding-top:10px;margin-top:4px}

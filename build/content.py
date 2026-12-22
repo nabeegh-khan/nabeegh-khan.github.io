@@ -448,13 +448,11 @@ for _card, _page, _poster, _acts in (
 
 ANOM_CARD.update(loop="assets/real-time-anomaly-mlops/anomaly_figures_loop.mp4",
                  poster="assets/real-time-anomaly-mlops/anomaly_figures_loop_poster.jpg",
-                 media_note="Figures from the notebooks, 3 seconds each",
                  alt="Slideshow of the project's figures: series, error distributions, loss curve, API response, "
                      "drift table",
                  acts=[("code", "Source code", "https://github.com/nabeegh-khan/real-time-anomaly-mlops")])
 SIXG_CARD.update(loop="assets/6g-lwm-beam-prediction/sixg_figures_loop.mp4",
                  poster="assets/6g-lwm-beam-prediction/sixg_figures_loop_poster.jpg",
-                 media_note="Figures from the notebooks, 3 seconds each",
                  alt="Slideshow of the project's figures: dataset, baselines, LoRA rank ablation, transfer, "
                      "deployment benchmark",
                  acts=[("code", "Source code", "https://github.com/nabeegh-khan/6g-lwm-beam-prediction")])
