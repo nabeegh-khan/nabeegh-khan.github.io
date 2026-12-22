@@ -154,9 +154,17 @@ def aim_flow():
     return f'<ol class="vflow" aria-label="AI-M pipeline, top to bottom">{steps}</ol>'
 
 
+# Checked against his Race Roster finisher certificates, 21 Dec 2026. The TTC Challenge was virtual and ranked by who
+# finished the distance first, so it is worded as "first to finish", never as a race win.
+TTC = "https://results.raceroster.com/v3/events/bfjfrt6qny35nws3/race/152204/participant/cmd4twrvkbdemcsu"
+OUTSIDE = ('<h2 class="outside-h">Outside work</h2><p class="outside">Distance running and dragon boat racing. Second of '
+           '206 in the 2022 Muskoka Marathon 10K (41:00), a 1:27:45 half marathon in Hamilton, and '
+           f'<a href="{TTC}">first of 308 to finish</a> Line 1 of the virtual 2023 TTC Challenge.</p>')
+
+
 def credentials():
     cred = "".join(f"<li>{escape(c)}</li>" for c in CREDENTIALS)
-    return f'<h2>Credentials</h2><ul class="plain creds">{cred}</ul>'
+    return f'<h2>Credentials</h2><ul class="plain creds">{cred}</ul>{OUTSIDE}'
 
 
 def home_body():
