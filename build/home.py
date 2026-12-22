@@ -70,14 +70,29 @@ SKILLS = [
 ]
 
 # Machine learning first, then research ethics, Stanford, and the professional licences last (his order, Dec 20).
+CERTS = "assets/certs/nabeegh-khan-"
+PMI_REGISTRY = "https://www.pmi.org/certifications/certification-resources/registry"
+PEO_DIRECTORY = "https://www.peo.on.ca/directory"
+
+
+def ext(url, text):
+    return f'<a href="{url}" target="_blank" rel="noopener">{text}</a>'
+
+
+# HTML. A certificate name opens its own PDF; PMP and P.Eng point at the issuer's public directory (no numbers).
 CREDENTIALS = [
     "Machine Learning Summer School 2026, Cohere Labs Open Science Community.",
-    "Supervised Machine Learning, and Python for Machine Learning, WatSPEED, University of Waterloo.",
-    "TCPS 2: CORE 2022, Course on Research Ethics, Panel on Research Ethics, Government of Canada. May 2026.",
+    ext(CERTS + "watspeed-supervised-machine-learning-2024.pdf", "Supervised Machine Learning") + ", and "
+    + ext(CERTS + "watspeed-python-for-machine-learning-2024.pdf", "Python for Machine Learning")
+    + ", WatSPEED, University of Waterloo.",
+    ext(CERTS + "tcps2-core-2022.pdf", "TCPS 2: CORE 2022, Course on Research Ethics")
+    + ", Panel on Research Ethics, Government of Canada. May 2026.",
     "EE284A Introduction to IoT, Stanford (graduate, Spring 2024), A+. One of 10 admitted globally to "
     "Dr. Fouad Tobagi's class.",
-    "Professional Engineer (P.Eng), Professional Engineers Ontario.",
-    "Project Management Professional (PMP), Project Management Institute.",
+    "Professional Engineer (P.Eng), Professional Engineers Ontario. "
+    + ext(PEO_DIRECTORY, "PEO public licence directory"),
+    "Project Management Professional (PMP), Project Management Institute. "
+    + ext(PMI_REGISTRY, "PMI public certification registry"),
 ]
 
 
@@ -147,7 +162,7 @@ OUTSIDE = ('<h2 class="outside-h">Outside work</h2><p class="outside">Dragon boa
 
 
 def credentials():
-    cred = "".join(f"<li>{escape(c)}</li>" for c in CREDENTIALS)
+    cred = "".join(f"<li>{c}</li>" for c in CREDENTIALS)
     return f'<h2>Credentials</h2><ul class="plain creds">{cred}</ul>{OUTSIDE}'
 
 
