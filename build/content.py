@@ -526,3 +526,14 @@ if _have:
 CAIRO_CARD.update(title=CAIRO["title"], summary=CAIRO["one"], acts=[("demo", "Demo", "projects/cairo.html#demo")])
 for _c, _p in ((CC_CARD, CC), (FC_CARD, FC), (CAIRO_CARD, CAIRO)):
     _c["features"] = _p["features"]
+
+
+# Drawn figures (build/diagrams.py): architecture from each repository README, chart from the page's own numbers.
+from diagrams import fig, ANOMALY_ARCH, ANOMALY_THRESHOLDS, SIXG_ARCH  # noqa: E402
+ANOM["figs_extra"] = (fig(ANOMALY_ARCH, "Architecture, from the repository: Kafka to Spark Structured Streaming, a "
+                          "DuckDB and dbt feature store, the LSTM autoencoder in MLflow and FastAPI serving the saved "
+                          "model (dashed: no live stream-to-prediction loop), with Airflow scheduling retraining and Evidently drift checks.")
+                      + fig(ANOMALY_THRESHOLDS, "Test split: the fixed 95th-percentile rule against a threshold "
+                            "tuned for F1 on validation. Tuning raised recall but lost precision and F1."))
+SIXG["figs_extra"] = fig(SIXG_ARCH, "Pipeline: LoRA adapters train 125K parameters (4.82%) of the Large Wireless "
+                         "Model; the tuned model is exported to ONNX and quantized to INT8.")

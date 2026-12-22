@@ -7,6 +7,11 @@ _A = _p.Path(__file__).resolve().parent.parent / 'assets'
 ASSET_V = _h.sha1((_A / 'site.js').read_bytes() + (_A / 'site.css').read_bytes()).hexdigest()[:8]  # cache-bust: browsers kept the old site.js
 
 RESUME = "assets/Nabeegh_Khan_Resume.pdf"
+SITE = "https://nabeeghkhan.com/"
+HEADSHOT = SITE + "assets/site/headshot.jpg"
+# GoatCounter: cookie-free visit counts (his ask, 21 Dec). Fails silently until his account exists.
+ANALYTICS = ('<script data-goatcounter="https://nabeeghkhan.goatcounter.com/count" async '
+             'src="//gc.zgo.at/count.js"></script>')
 
 THEME_BOOT = (
     "<script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}"
@@ -22,15 +27,28 @@ MOON = ('<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
         'a7 7 0 0 0 9.8 9.8z"/></svg>')
 
 
-def page(title, description, body, root=""):
-    """Wrap a body in the shared document shell. root is '' or '../'."""
+def social_head(title, description, url):
+    """Canonical link, Open Graph and Twitter card tags; the headshot is the preview image."""
+    t, d = escape(title), escape(description)
+    return (f'<link rel="canonical" href="{url}">\n'
+            f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="Nabeegh Khan">\n'
+            f'<meta property="og:title" content="{t}">\n<meta property="og:description" content="{d}">\n'
+            f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{HEADSHOT}">\n'
+            f'<meta property="og:image:alt" content="Nabeegh Khan">\n'
+            f'<meta name="twitter:card" content="summary">\n<meta name="twitter:title" content="{t}">\n'
+            f'<meta name="twitter:description" content="{d}">\n<meta name="twitter:image" content="{HEADSHOT}">')
+
+
+def page(title, description, body, root="", url=SITE, head_extra=""):
+    """Wrap a body in the shared document shell. root is '' or '../'; url is the page's canonical https URL."""
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(description)}">
-{THEME_BOOT}
+{social_head(title, description, url)}
+{head_extra}{THEME_BOOT}
 <link rel="stylesheet" href="{root}assets/site.css?v={ASSET_V}">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,6 +58,7 @@ def page(title, description, body, root=""):
 </main>
 {footer(root)}
 <script src="{root}assets/site.js?v={ASSET_V}" defer></script>
+{ANALYTICS}
 </body></html>
 """
 
@@ -59,7 +78,8 @@ def top_bar(root):
 
 def footer(root=""):
     return (f'<footer><div class="wrap"><span>Nabeegh Khan. Updated December 2026.</span>{icon_links()}'
-            f'<a href="{root}{RESUME}">Resume</a></div></footer>')
+            f'<a href="{root}{RESUME}">Resume</a>'
+            f'<span class="foot-note">This site counts visits without cookies (GoatCounter).</span></div></footer>')
 
 
 def chips(items):
@@ -189,4 +209,5 @@ def project_page(p):
             f'{p.get("callout", "")}{preview}<dl class="glance">{glance}</dl>{chips(p["stack"])}'
             f'{feature_grid(p.get("features", []))}{details(p.get("evidence", []))}'
             + "".join(media_sections(p, root)))
-    return page(f'{p["plain_title"]} | Nabeegh Khan', p["one_plain"], body, root)
+    return page(f'{p["plain_title"]} | Nabeegh Khan', p["one_plain"], body, root,
+                url=f'{SITE}projects/{p["slug"]}.html')
