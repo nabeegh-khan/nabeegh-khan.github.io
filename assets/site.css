@@ -46,7 +46,7 @@ h1,h2,h3,.intro,.role{text-wrap:balance}
 .bar nav a[aria-current]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px var(--accent)}
 .bar .home{white-space:nowrap}
 @media (max-width:980px){.bar .wrap{flex-wrap:wrap;height:auto;padding-top:7px;row-gap:2px}.bar nav{order:1;flex-basis:100%;overflow-x:auto;gap:4px;scrollbar-width:none}.bar nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 8px}[id]{scroll-margin-top:110px}}
-@media (max-width:420px){.bar .wrap{gap:6px;padding-left:14px;padding-right:14px}.bar .icons{gap:0}.bar .icons a{width:30px;height:32px}.bar .home{font-size:.9rem}.bar .btn.resume{padding:5px 9px}.bar .theme{width:34px;height:34px}}
+@media (max-width:520px){.bar .wrap{gap:6px;padding-left:14px;padding-right:14px}.bar .icons{gap:0}.bar .icons a{width:30px;height:32px}.bar .home{font-size:.9rem}.bar .btn.resume{padding:5px 9px}.bar .theme{width:34px;height:34px}}
 @media (max-width:359px){.bar .icons{display:none}}
 
 /* Hero */

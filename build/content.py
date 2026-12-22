@@ -352,7 +352,7 @@ SIXG = dict(
         ("Approach", "Rank-4 LoRA adapters on the attention projections, 125K trainable parameters (4.82% of the "
          "total), trained on DeepMIMO ray-traced channels for three cities, then exported to ONNX and quantized."),
         ("Result", "76.8% top-1 on Miami. With 20% of the target city's data, LoRA matched full fine-tuning within "
-         "0.3%. ONNX on CPU averaged 5.05 ms against 17.05 ms for PyTorch on GPU (3.38x, a cross-device comparison) at "
+         "0.3 points. ONNX on CPU averaged 5.05 ms against 17.05 ms for PyTorch on GPU (3.38x, a cross-device comparison) at "
          "the same 73.0% accuracy; INT8 cut the model size by 69.5% for a 2.5-point drop."),
         ("My part", "All of it."),
     ],

@@ -17,7 +17,8 @@ REPOS = [
     ("Real-time anomaly detection", GH + "real-time-anomaly-mlops", "Streaming anomaly detection with model serving.",
      "Test ROC-AUC 0.642.", "Kafka, Spark, PyTorch, MLflow"),
     ("6G beam prediction", GH + "6g-lwm-beam-prediction", "LoRA fine-tuning of a wireless foundation model.",
-     "Adapters on 4.82% of parameters matched full fine-tuning within 0.3%.", "PyTorch, LoRA, ONNX"),
+     "On a new scenario, with 20% of its data, adapters on 4.82% of parameters came within 0.3 points of "
+     "full fine-tuning.", "PyTorch, LoRA, ONNX"),
     ("Ontario electricity demand", GH + "Ontario-Electricity-Demand-Forecasting",
      "Course project: next-hour demand forecasting with five models.",
      "A neural network had the lowest test error, 203.92 MW RMSE, with last-hour demand as a feature.",
@@ -35,7 +36,7 @@ REPOS = [
      "The log return is stationary and the log price is not.", "Python, pandas, statsmodels"),
     ("Canada innovation policy", GH + "canada-innovation-policy-analysis",
      "Course team project, my parts: news and video collection and policy charts.",
-     "Two findings reports and 14 figures fed the team's policy proposal.", "Python, NewsAPI, YouTube Data API"),
+     "Recommendations from two findings reports fed the team's policy proposal.", "Python, NewsAPI, YouTube Data API"),
     ("This website", GH + "nabeegh-khan.github.io", "The source of this portfolio.",
      "Static pages from a small Python build.", "Python, HTML, CSS"),
 ]
