@@ -125,8 +125,8 @@ JURIS_CARD = dict(slug="jurisengine", short="JurisEngine", title=JURIS["title"],
 CC = dict(
     slug="contentcollab", section="work", short="ContentCollab",
     title="ContentCollab: real-time document review on Kubernetes", plain_title="ContentCollab",
-    role="Team of four, ECE1779 Cloud Computing. October to December 2026. I owned the architecture, cloud "
-    "infrastructure, worker service and browser client.",
+    role="Team of four, ECE1779 Cloud Computing. October to December 2026. I wrote 96 of the team's 119 merged "
+    "pull requests: architecture, Kubernetes cloud infrastructure, CI/CD, monitoring, the worker and the browser client.",
     one="A cloud application for reviewing documents together, with live comments, run on DigitalOcean Kubernetes.",
     one_plain="Real-time document review on DigitalOcean Kubernetes.",
     links=[("Repository", "https://github.com/nabeegh-khan/contentcollab")],
@@ -170,7 +170,7 @@ CC = dict(
     ],
 )
 CC_CARD = dict(slug="contentcollab", short="ContentCollab", title=CC["title"],
-               role="Team of four. October to December 2026. I owned architecture, cloud, worker and browser client",
+               role="Team of four. October to December 2026. 96 of 119 merged pull requests: architecture, Kubernetes cloud, CI/CD, monitoring, worker",
                summary="A cloud application for reviewing documents together, with live comments.",
                metric="96 of 119 merged pull requests. Load tested up to 250 requests a second.",
                stack=["Kubernetes", "DigitalOcean", "PostgreSQL", "Prometheus"],
@@ -181,8 +181,8 @@ CC_CARD = dict(slug="contentcollab", short="ContentCollab", title=CC["title"],
 FC = dict(
     slug="fitnesscoach", section="work", short="FitnessCoach",
     title="FitnessCoach: an AI fitness coach web application", plain_title="FitnessCoach",
-    role="Team of four, ECE1724 Advanced Web Development. October to December 2026. I built the foundation and "
-    "the AI coach.",
+    role="Team of four, ECE1724 Advanced Web Development. October to December 2026. I wrote 117 of the team's 152 merged "
+    "pull requests: the foundation, CI, the AI coach and its evaluation, and training features such as the deload week and program templates.",
     one="A training app where a quiz gives a verified weekly plan, sessions are logged, and an LLM coach answers "
     "questions about the user's own plan and history.",
     one_plain="An AI fitness coach web application with a verified plan and a guarded LLM coach.",
@@ -227,7 +227,7 @@ FC = dict(
     ],
 )
 FC_CARD = dict(slug="fitnesscoach", short="FitnessCoach", title=FC["title"],
-               role="Team of four. October to December 2026. I built the foundation and the AI coach",
+               role="Team of four. October to December 2026. 117 of 152 merged pull requests: foundation, CI, AI coach and its evaluation",
                summary="A training app with an LLM coach whose every plan and reply is checked in code.",
                metric="117 of 152 merged pull requests",
                stack=["Next.js", "TypeScript", "Neon PostgreSQL", "Groq and Gemini"],

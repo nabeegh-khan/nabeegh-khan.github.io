@@ -34,7 +34,6 @@ EARLIER = [
 EDUCATION = [
     ("January 2025 to April 2027", "University of Toronto", "Master of Engineering, Electrical and Computer "
      "Engineering. Emphasis: Data Analytics and Machine Learning. GPA 3.94/4.0"),
-    ("Spring 2024", "Stanford University", "EE284A Introduction to IoT, graduate course, A+"),
     ("May 2023 to December 2024", "University of Ottawa", "Master of Engineering Management. Focus: Data Analytics "
      "and Product Innovation. CGPA 9.4/10"),
     ("Completed April 2019", "Toronto Metropolitan University", "Bachelor of Engineering, Electrical Engineering"),
