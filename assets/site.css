@@ -267,3 +267,7 @@ i.dg-bar-in{background:var(--c0)}i.dg-bar-out{background:var(--c2)}
 .skills .chips span.used{position:relative;cursor:help;transition:background .15s,color .15s}
 .skills .chips span.used:hover,.skills .chips span.used:focus-visible{background:var(--accent);color:var(--accent-ink);outline:none}
 .skills .chips span.used:hover::after,.skills .chips span.used:focus-visible::after{content:attr(data-used);position:absolute;left:0;top:calc(100% + 6px);z-index:5;width:max-content;max-width:260px;padding:6px 10px;border-radius:8px;background:var(--surface);color:var(--ink);border:1px solid var(--rule);font-size:.8rem;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+@media (hover:hover) and (min-width:900px){
+.rmedia:not(.diagram){cursor:zoom-in}
+.rmedia:not(.diagram):hover video{position:fixed;left:50%;top:50%;width:min(960px,88vw);height:auto;max-height:84vh;transform:translate(-50%,-50%);z-index:60;object-fit:contain;background:var(--media-bg);border-radius:12px;box-shadow:0 18px 60px rgba(0,0,0,.45)}
+}
