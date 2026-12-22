@@ -28,15 +28,13 @@ Nearly six years of professional engineering experience.</p>
 # (what, how it shows) for the "How I build" strip
 HOW = [
     ("Scope first", "Each build starts from a written design decision checked against the literature or the source: "
-                    "cAIro was designed from over 90 papers."),
+                    "cAIro was designed from over 380 papers."),
     ("Tested in CI", "Over 10,000 tests on cAIro, over 300 as a required CI check on AI-M, and unit, integration and "
                      "end-to-end suites in CI on FitnessCoach and ContentCollab."),
     ("Deployed", "ContentCollab on Kubernetes with automatic rollback, FitnessCoach on Vercel and Neon, and cAIro "
                  "on DigitalOcean."),
     ("Evaluated", "AI-M scored against psychiatrists' evidence annotations, with a two-rater audit; cAIro's LLM judge "
                   "is set up to be checked against two human raters."),
-    ("Learn fast", "JurisEngine, a jurisdiction-aware legal research prototype, built in five days after being "
-                   "shortlisted for the Vector Institute FastLane program."),
 ]
 
 # (stage kind, step): the kind colours the box (input, model, check, output)

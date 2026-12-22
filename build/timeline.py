@@ -79,7 +79,7 @@ def overlap_bars():
         ticks += f'<span style="left:{(k + .5) * unit:.1f}%">{label}</span>'
     return (f'<figure class="overlap"><div class="orows">{rows}'
             f'<div class="orow"><span class="olabel"></span><div class="oaxis">{ticks}</div></div></div>'
-            f'<figcaption>The four roles run in parallel from September 2026. AI-M is ongoing. ISTEP and cAIro return for a week in June for the ASEE 2027 conference.'
+            f'<figcaption>The four roles overlap between September 2026 and June 2027. AI-M is ongoing. ISTEP and cAIro return for a week in June for the ASEE 2027 conference.'
             f'</figcaption></figure>')
 
 
