@@ -134,7 +134,9 @@ def research():
         '(Liu, Khan and Evans, September 2026, CC BY-NC 4.0).</p>',
         media=f'<div class="rmedia diagram">{ISTEP_ACTIVITIES}</div>',
         extra=f'<ul class="mchips">{"".join(f"<li>{escape(m)}</li>" for m in ISTEP_METRICS)}</ul>'
-        + chips(["Python", "pandas", "SciPy", "Equivalence testing", "Qualitative coding"]))
+        + chips(["Python", "pandas", "SciPy", "Equivalence testing", "Qualitative coding"]) + photo(
+        "nabeegh-khan-uterc-poster-2025", 900, 675, "Nabeegh standing beside the research poster Bridging the Guidance Gap at "
+        "UTERC 2025", "Presenting our poster at UTERC 2025", " poster"))
     return cairo + aim + istep
 
 
@@ -152,12 +154,34 @@ def aim_flow():
 # finished the distance first, so it is worded as "first to finish", never as a race win.
 TTC = "https://results.raceroster.com/v3/events/bfjfrt6qny35nws3/race/152204/participant/cmd4twrvkbdemcsu"
 IRON = "https://dragonboat.skule.ca/home/index.php/about-us/hall-of-fame/"
-OUTSIDE = ('<h2 class="outside-h">Outside work</h2><p class="outside">Dragon boat racing with the University of Toronto '
-           f'Iron Dragons, <a href="{IRON}">2025 Rookie of the Year</a>, and distance running: '
-           '<a href="assets/races/muskoka-10k-2022.png">second of 206</a> in the 2022 Muskoka Marathon 10K (41:00), a '
-           '<a href="assets/races/toronto-marathon-2022.png">3:12:39 marathon</a> in Toronto, a '
-           '<a href="assets/races/hamilton-half-2022.png">1:27:45 half marathon</a> in Hamilton, and '
-           f'<a href="{TTC}">first of 308 to finish</a> Line 1 of the virtual 2023 TTC Challenge.</p>')
+
+
+def photo(name, width, height, alt, caption, cls=""):
+    return (f'<figure class="photo{cls}"><picture><source srcset="assets/outside/{name}.webp" type="image/webp">'
+            f'<img src="assets/outside/{name}.jpg" width="{width}" height="{height}" loading="lazy" alt="{alt}">'
+            f'</picture><figcaption>{caption}</figcaption></figure>')
+
+
+N = "nabeegh-khan-"
+PHOTOS = ('<div class="collage">'
+          + photo(N + "hamilton-half-marathon-2022", 700, 875, "Nabeegh running the Hamilton half marathon, pointing "
+                  "at the camera", "Hamilton half marathon, 2022", " run")
+          + photo(N + "iron-dragons-2025", 1200, 800, "Nabeegh paddling with the Iron Dragons crew in a yellow and "
+                  "purple dragon boat", "Racing with the Iron Dragons, 2025. Photo: Anne Zeng", " boat")
+          + photo(N + "muskoka-10k-podium-2022", 600, 750, "Nabeegh wearing a race bib and medal after the Muskoka "
+                  "10K", "Muskoka 10K, 2022", " musk")
+          + photo(N + "puerto-rico-mountains-2022", 900, 506, "Forested green mountains and a valley in Puerto Rico "
+                  "under a cloudy blue sky", "Puerto Rico, 2022", " view")
+          + "</div>")
+
+OUTSIDE = ('<h2 class="outside-h">Outside of work</h2><p class="outside">I raced with the University of Toronto Iron '
+           f'Dragons dragon boat team and was named <a href="{IRON}">2025 Rookie of the Year</a>. I also run: a '
+           '<a href="assets/races/toronto-marathon-2022.png">sub-3:13 marathon</a> in Toronto, a '
+           '<a href="assets/races/hamilton-half-2022.png">sub-1:28 half marathon</a> in Hamilton, '
+           '<a href="assets/races/muskoka-10k-2022.png">second of 206</a> in the Muskoka 10K, and '
+           f'<a href="{TTC}">first of 308</a> in the 2023 TTC Challenge, a virtual race the length of Toronto\'s '
+           'Line 1 subway. When I travel, it\'s usually for the outdoors: the Grand Canyon, Zion, Puerto Rico and '
+           'Mexico.</p>' + PHOTOS)
 
 
 def credentials():
