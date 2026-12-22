@@ -78,8 +78,7 @@ def top_bar(root):
 
 def footer(root=""):
     return (f'<footer><div class="wrap"><span>Nabeegh Khan. Updated December 2026.</span>{icon_links()}'
-            f'<a href="{root}{RESUME}">Resume</a>'
-            f'<span class="foot-note">This site counts visits without cookies (GoatCounter).</span></div></footer>')
+            f'<a href="{root}{RESUME}">Resume</a></div></footer>')
 
 
 def chips(items):

@@ -57,6 +57,9 @@ def role_card(i, r):
             f'<p class="csup">Supervisor: {escape(sup)}</p></article>')
 
 
+CONF = {2, 3}  # ISTEP and cAIro papers presented at ASEE 2027 in June
+
+
 def overlap_bars():
     """One thin bar per role on a shared September 2026 to June 2027 axis. Widths in percent of ten months."""
     unit = 100 / AXIS_MONTHS
@@ -66,7 +69,10 @@ def overlap_bars():
         cls = f"obar c{i}" + (" ongoing" if r[7] else "")
         rows += (f'<div class="orow"><span class="olabel">{SHORT[i]}</span><div class="otrack">'
                  f'<span class="{cls}" style="left:{a * unit:.1f}%;width:{(b - a) * unit:.1f}%" '
-                 f'title="{escape(r[1])}: {escape(r[4])}"></span></div></div>')
+                 f'title="{escape(r[1])}: {escape(r[4])}"></span>'
+                 + (f'<span class="obar c{i} conf" style="left:{_idx((2027, 6)) * unit:.1f}%;width:{unit * .3:.1f}%" '
+                    f'title="ASEE 2027 conference, June 2027"></span>' if i in CONF else '')
+                 + '</div></div>')
     ticks = ""
     for k in range(AXIS_MONTHS):
         y, m = divmod(AXIS_START[1] - 1 + k, 12)
@@ -74,7 +80,7 @@ def overlap_bars():
         ticks += f'<span style="left:{(k + .5) * unit:.1f}%">{label}</span>'
     return (f'<figure class="overlap"><div class="orows">{rows}'
             f'<div class="orow"><span class="olabel"></span><div class="oaxis">{ticks}</div></div></div>'
-            f'<figcaption>The four roles run in parallel from September 2026. AI-M is ongoing.'
+            f'<figcaption>The four roles run in parallel from September 2026. AI-M is ongoing. ISTEP and cAIro return for a week in June for the ASEE 2027 conference.'
             f'</figcaption></figure>')
 
 

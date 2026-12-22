@@ -7,8 +7,7 @@ import sys
 ROOT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://nabeeghkhan.com/"
 NEEDED = ['<link rel="canonical"', 'property="og:image"', 'name="twitter:card"',
-          'data-goatcounter="https://nabeeghkhan.goatcounter.com/count"',
-          "This site counts visits without cookies (GoatCounter)."]
+          'data-goatcounter="https://nabeeghkhan.goatcounter.com/count"']
 
 
 def problems():

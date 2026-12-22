@@ -13,9 +13,9 @@ CAIRO = dict(
     title="cAIro: a conversational agent that checks code understanding",
     plain_title="cAIro", role="Research Software Engineer, Master of Engineering project, University of Toronto. "
     "Solo, under Dr. Salma Emara. September 2026 to April 2027",
-    one="A student writes a C or C++ program; the agent then questions them about it, asks a follow-up only after "
+    one="A student writes code; the agent then questions them about it, asks a follow-up only after "
     "a wrong, partial or vague answer, and scores the answers.",
-    one_plain="A conversational agent that tests students' understanding of the C and C++ programs they wrote.",
+    one_plain="A conversational agent that tests students' understanding of the code they wrote.",
     links=[],
     glance=[
         ("Problem", "A program that passes its tests does not show the student understands it. Instructors cannot "
@@ -436,7 +436,7 @@ for _card, _page, _poster, _acts in (
     (CC_CARD, CC, "assets/contentcollab/contentcollab_hero_22s_poster.jpg",
      [("code", "Source code", GH_CC), ("demo", "Demo", "projects/contentcollab.html#demo")]),
     (FC_CARD, FC, "assets/fitnesscoach/fc_coach_loop_poster.jpg",
-     [("code", "Source code", GH_FC), ("demo", "Live demo", FC_LIVE)]),
+     [("code", "Source code", GH_FC), ("demo", "Live app", FC_LIVE)]),
     (RAG_CARD, RAG, "assets/3gpp-rag/3gpp-rag_hero_25s_poster.jpg",
      [("code", "Source code", "https://github.com/nabeegh-khan/3gpp-rag"),
       ("demo", "Demo", "https://youtu.be/tEcylKm4xwk")]),
@@ -458,7 +458,7 @@ SIXG_CARD.update(loop="assets/6g-lwm-beam-prediction/sixg_figures_loop.mp4",
                  alt="Slideshow of the project's figures: dataset, baselines, LoRA rank ablation, transfer, "
                      "deployment benchmark",
                  acts=[("code", "Source code", "https://github.com/nabeegh-khan/6g-lwm-beam-prediction")])
-FC["links"] = [("Repository", GH_FC), ("Live demo", FC_LIVE)]
+FC["links"] = [("Repository", GH_FC), ("Live app", FC_LIVE)]
 CC["links"] = [("Repository", GH_CC)]
 for _c in (CC_CARD, FC_CARD):
     _c["stack"] = {"contentcollab": ["Kubernetes", "DigitalOcean", "Node.js", "TypeScript", "Socket.IO",
@@ -500,9 +500,9 @@ CAIRO["features"] = [
 CAIRO["evidence"] = [(c, "", "") for c, _l, _u in CAIRO["evidence"]]
 
 CAIRO["title"] = "cAIro: conversational assessment of code understanding"
-CAIRO["one"] = ("A student writes a C or C++ program; the agent then questions them about it, asks a follow-up only "
-                "after a wrong, partial or vague answer, and writes a feedback report. Student, instructor and "
-                "researcher dashboards; deployed live on DigitalOcean and ready for its January 2027 pilot.")
+CAIRO["one"] = ("A student writes code; the agent then questions them about it, asks a follow-up only after a "
+                "wrong, partial or vague answer, and writes a conceptual feedback report. Student, instructor and "
+                "researcher dashboards; the January 2027 pilot uses C and C++ programs.")
 CAIRO["glance"] = [(k, v.replace("Deployed live for a January 2027 student pilot",
                                  "Deployed live on DigitalOcean and ready for its January 2027 pilot"))
                    for k, v in CAIRO["glance"]]

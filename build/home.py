@@ -15,27 +15,30 @@ HERO = f"""<section class="hero" aria-label="Introduction">
 <img class="face" src="assets/site/headshot.jpg" width="260" height="260" alt="Nabeegh Khan">
 <div><h1>Nabeegh Khan</h1>
 <p class="lede">Research software engineer. I am building <a href="projects/cairo.html">cAIro</a> (conversational
-assessment of code understanding), my Master of Engineering project: an agent that questions students about the C and
-C++ programs they wrote, with student, instructor and researcher dashboards, deployed live on DigitalOcean and ready
-for its January 2027 pilot. At the AI-M Program, I build an LLM pipeline that extracts depression, PTSD and anxiety
-evidence from clinical interviews, with every quote checked in code. Shortlisted for the Vector Institute FastLane
-program, I built <a href="projects/jurisengine.html">JurisEngine</a> in five days.</p>
+assessment of code understanding), my Master of Engineering project: students write code, an agent questions them about
+the code they wrote, and each student gets an assessment and a conceptual feedback report. At the University of
+Toronto's Artificial Intelligence for Mental Health (AI-M) Program, I build an LLM pipeline that extracts evidence of
+mental health symptoms from clinical interviews. I learn fast: I built <a href="projects/jurisengine.html">JurisEngine</a>,
+a legal research prototype, in five days.</p>
 <p class="meta">Master of Engineering, Electrical and Computer Engineering, University of Toronto, expected April 2027.
-Nearly six years of professional engineering experience. Cambridge, Ontario.</p>
+Nearly six years of professional engineering experience.</p>
+<p class="meta loc"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Cambridge, Ontario</p>
 <p class="avail">{AVAILABILITY}</p>
-<div class="links"><a class="btn primary" href="mailto:nabeegh.as.khan@gmail.com">Email me</a>
+<div class="links"><a class="btn primary" href="mailto:nabeegh.as.khan@gmail.com" title="nabeegh.as.khan@gmail.com">Email me</a><button type="button" class="btn" title="Copy nabeegh.as.khan@gmail.com" onclick="navigator.clipboard.writeText('nabeegh.as.khan@gmail.com').then(()=>{{this.textContent='Copied';setTimeout(()=>this.textContent='Copy email',1500)}})">Copy email</button>
 <a class="btn" href="{RESUME}">Resume</a></div></div></section>"""
 
 # (what, how it shows) for the "How I build" strip
 HOW = [
-    ("Tested", "Over 10,000 tests on cAIro, over 300 as a required CI check on AI-M, and unit, integration and "
-               "end-to-end suites in CI on FitnessCoach and ContentCollab."),
+    ("Scope first", "Each build starts from a written design decision checked against the literature or the source: "
+                    "cAIro was designed from over 90 papers."),
+    ("Tested in CI", "Over 10,000 tests on cAIro, over 300 as a required CI check on AI-M, and unit, integration and "
+                     "end-to-end suites in CI on FitnessCoach and ContentCollab."),
     ("Deployed", "ContentCollab on Kubernetes with automatic rollback, FitnessCoach on Vercel and Neon, and cAIro "
-                 "deployed live on DigitalOcean, ready for its January 2027 pilot."),
-    ("Measured against people", "AI-M against psychiatrists' evidence annotations, with a two-rater audit; cAIro's "
-                                "LLM judge is set up to be checked against two human co-raters with Gwet's AC1."),
-    ("Accepted and presented", "Two ASEE 2027 abstracts accepted (cAIro and engineering education research), and talks at the "
-                  "University of Toronto Engineering Research Conference in 2025 and 2026."),
+                 "on DigitalOcean."),
+    ("Evaluated", "AI-M scored against psychiatrists' evidence annotations, with a two-rater audit; cAIro's LLM judge "
+                  "is set up to be checked against two human raters."),
+    ("Learn fast", "JurisEngine, a jurisdiction-aware legal research prototype, built in five days after being "
+                   "shortlisted for the Vector Institute FastLane program."),
 ]
 
 # (stage kind, step): the kind colours the box (input, model, check, output)
@@ -95,7 +98,7 @@ def research():
         + action_links(CAIRO_CARD["acts"] + [("doc", "Case study", "projects/cairo.html")]))
     aim = research_card(
         "Research Software Engineer", "LLM evidence extraction from clinical interviews",
-        "AI-M Program, University of Toronto, with Unity Health Toronto and University Health Network",
+        "Artificial Intelligence for Mental Health (AI-M) Program, University of Toronto, with Unity Health Toronto and University Health Network",
         "September 2026 to present",
         "<p>Built with one other researcher under Dr. Bazen Teferra, toward publication. Clinical data, so the "
         "repository is private and the picture is the pipeline, not the data.</p>",
@@ -113,8 +116,34 @@ def research():
     return cairo + aim + istep
 
 
+# Where each skill shows up on this site: the stacks listed on the project pages and research cards.
+USED_IN = {
+    "cAIro": ["Python", "FastAPI", "Celery and Redis", "PostgreSQL", "React", "Playwright", "Docker", "LLM-as-judge"],
+    "AI-M": ["Python", "Pydantic", "pytest", "GitHub Actions CI", "Temperature scaling", "OpenAI and OpenRouter APIs"],
+    "ISTEP": ["Python", "pandas", "SciPy"],
+    "JurisEngine": ["Python", "FastAPI", "PostgreSQL", "Supabase", "Vercel"],
+    "ContentCollab": ["Kubernetes", "PostgreSQL", "Prometheus and Grafana", "GitHub Actions CI"],
+    "FitnessCoach": ["Next.js", "React", "TypeScript", "Prisma", "PostgreSQL", "Vercel"],
+    "3GPP RAG": ["Python", "ChromaDB", "RAGAS", "RAG", "FastAPI"],
+    "Anomaly detection": ["PyTorch", "MLflow", "FastAPI", "Docker", "Spark SQL"],
+    "6G beam prediction": ["PyTorch", "PEFT and LoRA", "Hugging Face Transformers", "ONNX and INT8", "Weights & Biases"],
+}
+
+
+def skill_chips(items):
+    out = []
+    for i in items:
+        where = [p for p, used in USED_IN.items() if i in used]
+        if where:
+            tip = "Used in " + ", ".join(where)
+            out.append(f'<span class="used" tabindex="0" data-used="{escape(tip)}" title="{escape(tip)}">{escape(i)}</span>')
+        else:
+            out.append(f"<span>{escape(i)}</span>")
+    return '<div class="chips">' + "".join(out) + "</div>"
+
+
 def skills():
-    groups = "".join(f'<div class="sgroup"><h3>{g}</h3>{chips(items)}</div>' for g, items in SKILLS)
+    groups = "".join(f'<div class="sgroup"><h3>{g}</h3>{skill_chips(items)}</div>' for g, items in SKILLS)
     return f'<div class="skills">{groups}</div>'
 
 
@@ -130,8 +159,8 @@ def credentials():
 
 def home_body():
     return (HERO + how_strip()
-            + '<section class="block band" id="research"><h2>Current research</h2>'
-              '<p class="intro">Three research roles at the University of Toronto.</p>'
+            + '<section class="block band" id="research"><h2>Research in depth</h2>'
+              '<p class="intro">The systems and findings behind three of the current roles.</p>'
               f'<div class="research">{research()}</div></section>'
             + '<section class="block" id="work"><h2>Selected work</h2>'
               '<p class="intro">Open a case study for the approach, the result and my part.</p>'
