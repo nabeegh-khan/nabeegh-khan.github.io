@@ -28,6 +28,30 @@
     });
   }
 
+  // Mark the section being read in the top bar. #earlier counts as Work.
+  var links = document.querySelectorAll('.bar nav a');
+  var spots = ['research', 'work', 'earlier', 'skills', 'experience', 'credentials']
+    .map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  function mark() {
+    var line = document.querySelector('.bar').offsetHeight + 60;
+    var here = '';
+    spots.forEach(function (s) { if (s.getBoundingClientRect().top <= line) here = s.id; });
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) here = 'credentials';
+    if (here === 'earlier') here = 'work';
+    links.forEach(function (a) {
+      var on = a.hash === '#' + here;
+      if (on === a.hasAttribute('aria-current')) return;
+      if (!on) { a.removeAttribute('aria-current'); return; }
+      a.setAttribute('aria-current', 'location');
+      var nav = a.parentNode; // keep the marked link visible in the phone's scrolling row
+      nav.scrollLeft = a.offsetLeft - nav.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+    });
+  }
+  if (spots.length) {
+    window.addEventListener('scroll', mark, { passive: true });
+    mark();
+  }
+
   // Preview loops autoplay, muted, with no controls, for every visitor (his call, 20 Dec 2026: a still poster
   // read as a broken page, including on Windows with animations turned off). Off screen they pause; a click or
   // tap pauses or resumes one, and a clip paused that way stays paused.
