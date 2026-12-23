@@ -28,7 +28,8 @@ CAIRO = dict(
          "Engineering Education (ASEE) 2027 conference."),
         ("My part", "Everything, working alone: design, backend, front end, evaluation, and the instructor and "
          "research tools (tasks authored from a handout, a versioned rubric recorded per session, a live dashboard "
-         "of grounding and judge agreement, and a 503-session simulated-student sweep scored by a blind LLM judge)."),
+         "of judge agreement and service health, human review where the judges split, and a 503-session "
+         "simulated-student sweep scored by a blind LLM judge)."),
     ],
     stack=["Python", "PostgreSQL", "Job queue", "React", "Tailwind", "LLM-as-judge", "Playwright"],
     demo_intro="A muted recording of a student session on the deployed system.",
@@ -502,7 +503,7 @@ CAIRO["one"] = ("A student writes code; the agent then questions them about it, 
                 "wrong, partial or vague answer, and writes a conceptual feedback report. Student, instructor and "
                 "researcher dashboards; the January 2027 pilot uses C and C++ programs.")
 CAIRO["glance"] = [(k, v.replace("Deployed live for a January 2027 student pilot",
-                                 "Deployed live on DigitalOcean and ready for its January 2027 pilot"))
+                                 "Deployed live on DigitalOcean for its January 2027 pilot"))
                    for k, v in CAIRO["glance"]]
 CAIRO["shots_intro"] = "Real captures of the deployed application, with made-up input."
 

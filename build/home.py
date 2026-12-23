@@ -50,7 +50,7 @@ AIM_METRICS = ["Recall 0.859, prompt v10, 17 validation sessions", "Precision 0.
                "Calibration error 0.24 to 0.05 with temperature scaling (prompt v6)", "22 of 22 entries correct in a two-rater audit of one session",
                "28 test sessions untouched", "Over 300 tests, a required CI check"]
 BRIEF = "https://hdl.handle.net/1807/154569"  # public research brief on TSpace, CC BY-NC 4.0
-ISTEP_METRICS = ["ASEE 2027 research paper, abstract accepted", "142 comments coded, screened from 16,555 responses",
+ISTEP_METRICS = ["ASEE 2027 research paper: full 15-page draft, abstract accepted", "142 comments coded, screened from 16,555 responses",
                  "723 student records linked across three surveys", "124 students surveyed: 82% had adopted ChatGPT",
                  "Presented solo at UTERC 2025 and 2026"]
 
