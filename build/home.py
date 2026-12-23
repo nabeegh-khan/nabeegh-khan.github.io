@@ -164,10 +164,20 @@ def photo(name, width, height, alt, caption, cls=""):
 
 N = "nabeegh-khan-"
 PHOTOS = ('<div class="collage">'
-          + photo(N + "hamilton-half-marathon-2022", 700, 875, "Nabeegh running the Hamilton half marathon, pointing "
-                  "at the camera", "Hamilton half marathon, 2022", " run")
+          + photo(N + "hamilton-half-finish-2022", 1200, 800,
+                  "Nabeegh crossing the Hamilton half marathon finish line with his arms out like an airplane",
+                  "Hamilton half marathon finish, 2022 (chip time 1:27:45)", " run")
           + photo(N + "iron-dragons-2025", 1200, 800, "Nabeegh paddling with the Iron Dragons crew in a yellow and "
                   "purple dragon boat", "Racing with the Iron Dragons, 2025. Photo: Anne Zeng", " boat")
+          + photo(N + "angels-landing-zion-2023", 1100, 826,
+                  "Nabeegh in a red jacket on the Angels Landing hike in Zion National Park",
+                  "Angels Landing, Zion, 2023", " zion")
+          + photo(N + "grand-canyon-2023", 800, 1065,
+                  "Nabeegh from behind with his arms raised, looking out over the Grand Canyon",
+                  "Grand Canyon, 2023", " canyon")
+          + photo(N + "puerto-vallarta-2024", 1100, 826,
+                  "Nabeegh by the railing above the beach in Puerto Vallarta, Mexico",
+                  "Puerto Vallarta, Mexico, 2024", " mex")
           + photo(N + "muskoka-10k-podium-2022", 600, 750, "Nabeegh wearing a race bib and medal after the Muskoka "
                   "10K", "Muskoka 10K, 2022", " musk")
           + photo(N + "puerto-rico-mountains-2022", 900, 506, "Forested green mountains and a valley in Puerto Rico "

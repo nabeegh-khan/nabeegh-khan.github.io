@@ -284,15 +284,14 @@ i.dg-bar-in{background:var(--c0)}i.dg-bar-out{background:var(--c2)}
 .photo{margin:0}.photo img{display:block;width:100%;height:auto;border-radius:10px}
 .photo figcaption{font-size:.85rem;color:var(--muted);margin-top:4px}
 .photo.poster{margin-top:14px}
-.collage{display:grid;grid-template-columns:5fr 3fr 4fr;grid-template-areas:"run boat boat" "run musk view";gap:16px;max-width:920px;margin-top:22px}
-.collage .photo{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:8px 8px 6px;box-shadow:0 8px 24px rgba(0,0,0,.14);transition:transform .2s}
-.collage .run{grid-area:run;transform:rotate(-1.2deg)}.collage .boat{grid-area:boat;transform:rotate(.7deg)}
-.collage .musk{grid-area:musk;transform:rotate(1deg)}.collage .view{grid-area:view;transform:rotate(-.8deg)}
+.collage{display:grid;grid-template-columns:repeat(12,1fr);grid-template-areas:"run run run run run run boat boat boat boat boat boat" "zion zion zion zion zion canyon canyon canyon mex mex mex mex" "musk musk musk musk view view view view view view view view";gap:16px;max-width:920px;margin-top:22px}
+.collage .photo{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:8px 8px 6px;box-shadow:0 8px 24px rgba(0,0,0,.14);transition:transform .2s}
+.collage .run{grid-area:run;transform:rotate(-.8deg)}.collage .boat{grid-area:boat;transform:rotate(.7deg)}
+.collage .zion{grid-area:zion;transform:rotate(.6deg)}.collage .canyon{grid-area:canyon;transform:rotate(-1deg)}.collage .mex{grid-area:mex;transform:rotate(.8deg)}
+.collage .musk{grid-area:musk;transform:rotate(-.9deg)}.collage .view{grid-area:view;transform:rotate(.5deg)}
 .collage .photo:hover{transform:none}
-.collage picture{display:block;flex:1;position:relative;min-height:0}
+.collage picture{display:block;position:relative;height:270px}
 .collage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px}
-.collage .boat picture{flex:none;aspect-ratio:3/2}
-.collage .musk picture,.collage .view picture{flex:none;height:200px}
 .collage .musk img{object-position:50% 20%}
-@media (max-width:640px){.collage{grid-template-columns:1fr 1fr;grid-template-areas:"run run" "boat boat" "musk view";gap:12px}.collage .run picture{flex:none;aspect-ratio:4/5}.collage .musk picture,.collage .view picture{height:190px}}
+@media (max-width:640px){.collage{grid-template-columns:1fr 1fr;grid-template-areas:"run run" "boat boat" "zion canyon" "mex musk" "view view";gap:12px}.collage picture{height:200px}}
 @media (prefers-reduced-motion:reduce){.collage .photo{transition:none}}
